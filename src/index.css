@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #020617; /* nightStart */
+  color: #F8FAFC; /* nightText */
+  @apply font-body h-screen;
+}
+
+/* Night sky background with subtle film grain */
+.cinematic-bg {
+  position: relative;
+  overflow-x: hidden;
+  /* cinematic neon night gradient with smooth vertical transition */
+  background:
+    radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.28), transparent 65%),
+    radial-gradient(circle at 100% 0%, rgba(244, 114, 182, 0.28), transparent 65%),
+    radial-gradient(circle at 50% 100%, rgba(56, 189, 248, 0.22), transparent 65%),
+    linear-gradient(180deg, #020617 0%, #020617 100%);
+}
+
+.cinematic-bg::before {
+  /* disable global film grain for brighter neon look */
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: transparent;
+}
+
+.cinematic-bg::after {
+  /* disable heavy vignette for brighter overall slide */
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: transparent;
+}
+
+/* Starfield layers */
+.night-stars {
+  pointer-events: none;
+  position: fixed;
+  inset: -50px;
+  z-index: 0;
+  background:
+    radial-gradient(1.5px 1.5px at 10% 20%, rgba(229, 231, 235, 0.7), transparent),
+    radial-gradient(1.8px 1.8px at 80% 30%, rgba(248, 250, 252, 0.85), transparent),
+    radial-gradient(1.4px 1.4px at 30% 80%, rgba(248, 250, 252, 0.6), transparent),
+    radial-gradient(1.2px 1.2px at 60% 60%, rgba(229, 231, 235, 0.7), transparent),
+    radial-gradient(1.3px 1.3px at 20% 60%, rgba(248, 250, 252, 0.55), transparent);
+  opacity: 0.9;
+  animation: twinkle 10s ease-in-out infinite alternate;
+}
+
+.night-stars--deep {
+  pointer-events: none;
+  position: fixed;
+  inset: -80px;
+  z-index: -1;
+  background:
+    radial-gradient(1.3px 1.3px at 15% 10%, rgba(203, 213, 245, 0.45), transparent),
+    radial-gradient(1.6px 1.6px at 75% 75%, rgba(248, 250, 252, 0.4), transparent),
+    radial-gradient(1.2px 1.2px at 45% 30%, rgba(229, 231, 235, 0.4), transparent),
+    radial-gradient(1.1px 1.1px at 5% 85%, rgba(248, 250, 252, 0.3), transparent),
+    radial-gradient(1.2px 1.2px at 90% 15%, rgba(203, 213, 245, 0.45), transparent);
+  opacity: 0.7;
+  animation: twinkle-slow 16s ease-in-out infinite alternate;
+}
+
+/* Subtle parallax on scroll (transform will be updated by browser scroll) */
+.parallax-layer {
+  will-change: transform;
+}
+
+@keyframes twinkle {
+  0% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0.6;
+  }
+}
+
+@keyframes twinkle-slow {
+  0% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0.4;
+  }
+}
+
