@@ -9,6 +9,7 @@ type SlideSectionProps = {
   children: React.ReactNode;
   align?: 'left' | 'center';
   disableFade?: boolean;
+  scrollable?: boolean;
 };
 
 const SlideSection: React.FC<SlideSectionProps> = ({
@@ -18,6 +19,7 @@ const SlideSection: React.FC<SlideSectionProps> = ({
   children,
   align = 'left',
   disableFade = false,
+  scrollable = true,
 }) => {
   const { ref, className } = useRevealOnScroll();
 
@@ -43,12 +45,18 @@ const SlideSection: React.FC<SlideSectionProps> = ({
             Slide {slideNumber.toString().padStart(2, '0')}
           </span>
           <span className="h-px flex-1 bg-gradient-to-r from-moonLight/70 via-nightTextSoft/40 to-transparent" />
-          <span className="hidden sm:inline text-nightTextSoft/80">{title}</span>
+          {title && (
+            <span className="hidden sm:inline text-nightTextSoft/80">{title}</span>
+          )}
         </div>
-        {/* inner scroll area: only text/content scrolls vertically, no horizontal scroll */}
-        <div className="max-h-[calc(100vh-140px)] overflow-y-auto overflow-x-hidden pr-1">
-          {children}
-        </div>
+        {scrollable ? (
+          // inner scroll area: only content scrolls vertically
+          <div className="max-h-[calc(100vh-140px)] overflow-y-auto overflow-x-hidden pr-1">
+            {children}
+          </div>
+        ) : (
+          children
+        )}
       </div>
     </section>
   );
@@ -2130,6 +2138,7 @@ const App: React.FC = () => {
         slideNumber={18}
         title="Final Quote · Closing"
         align="center"
+        scrollable={false}
       >
         <div className="relative h-full flex flex-col items-center justify-center px-3 sm:px-6">
           {/* softer closing star halo */}
