@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { useRevealOnScroll } from './hooks/useRevealOnScroll';
 import './index.css';
 
@@ -38,9 +38,9 @@ const SlideSection: React.FC<SlideSectionProps> = ({
           align === 'center' ? 'text-center' : ''
         } bg-transparent border border-sky-500/25 rounded-3xl shadow-[0_0_40px_rgba(56,189,248,0.6)] px-5 sm:px-8 lg:px-10 py-6 sm:py-8`}
       >
-        {/* neon edge glow on every slide card, softly feathered so background glow doesn't hard-cut */}
-        <div className="pointer-events-none absolute -inset-px rounded-[1.75rem] bg-[radial-gradient(circle_at_0%_0%,rgba(125,211,252,0.35),transparent_60%),radial-gradient(circle_at_100%_100%,rgba(129,140,248,0.35),transparent_65%)] opacity-90" />
-        <div className="flex items-center gap-4 mb-6 text-[0.65rem] sm:text-xs uppercase tracking-[0.3em] text-nightTextSoft">
+        {/* neon edge glow on every slide card (rendered behind content) */}
+        <div className="pointer-events-none absolute -inset-px -z-10 rounded-[1.75rem] bg-[radial-gradient(circle_at_0%_0%,rgba(125,211,252,0.35),transparent_60%),radial-gradient(circle_at_100%_100%,rgba(129,140,248,0.35),transparent_65%)] opacity-90" />
+        <div className="relative z-10 flex items-center gap-4 mb-6 text-[0.65rem] sm:text-xs uppercase tracking-[0.3em] text-nightTextSoft">
           <span className="px-3 py-1 rounded-full border border-moonLight/40 bg-nightMid/70 backdrop-blur-sm">
             Slide {slideNumber.toString().padStart(2, '0')}
           </span>
@@ -51,11 +51,11 @@ const SlideSection: React.FC<SlideSectionProps> = ({
         </div>
         {scrollable ? (
           // inner scroll area: only content scrolls vertically
-          <div className="max-h-[calc(100vh-140px)] overflow-y-auto overflow-x-hidden pr-1">
+          <div className="relative z-10 max-h-[calc(100vh-140px)] overflow-y-auto overflow-x-hidden pr-1">
             {children}
           </div>
         ) : (
-          children
+          <div className="relative z-10">{children}</div>
         )}
       </div>
     </section>
@@ -72,15 +72,54 @@ const PlaceholderImage: React.FC<{ label?: string }> = ({ label }) => (
 );
 
 const App: React.FC = () => {
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+
+      const active = document.activeElement as HTMLElement | null;
+      if (
+        active &&
+        (active.tagName === 'INPUT' ||
+          active.tagName === 'TEXTAREA' ||
+          active.isContentEditable)
+      ) {
+        return;
+      }
+
+      const container = scrollContainerRef.current;
+      if (!container) return;
+
+      const slideCount = 17;
+      const h = container.clientHeight || window.innerHeight;
+      const currentIndex = Math.round(container.scrollTop / h);
+      const delta = e.key === 'ArrowDown' ? 1 : -1;
+      const nextIndex = Math.min(slideCount - 1, Math.max(0, currentIndex + delta));
+
+      if (nextIndex === currentIndex) return;
+
+      e.preventDefault();
+      container.scrollTo({ top: nextIndex * h, behavior: 'smooth' });
+      window.history.replaceState(null, '', `#slide-${nextIndex + 1}`);
+    };
+
+    window.addEventListener('keydown', onKeyDown, { passive: false });
+    return () => window.removeEventListener('keydown', onKeyDown as EventListener);
+  }, []);
+
   return (
-    <div className="cinematic-bg text-nightText h-screen overflow-y-scroll snap-y snap-mandatory scroll-smooth">
+    <div
+      ref={scrollContainerRef}
+      className="cinematic-bg text-nightText h-screen overflow-y-scroll snap-y snap-mandatory scroll-smooth"
+    >
       {/* star layers */}
       <div className="night-stars parallax-layer" />
       <div className="night-stars--deep parallax-layer" />
 
       {/* slide navigation dots */}
       <nav className="hidden md:flex fixed right-6 top-1/2 -translate-y-1/2 z-20 flex-col gap-2 text-[0.6rem] text-nightTextSoft/70">
-        {Array.from({ length: 18 }).map((_, idx) => {
+        {Array.from({ length: 17 }).map((_, idx) => {
           const slide = idx + 1;
           return (
             <a
@@ -898,10 +937,10 @@ const App: React.FC = () => {
         slideNumber={8}
         title="Set 1 · Scene Details"
       >
-        <div className="grid lg:grid-cols-[1.3fr_minmax(0,1.2fr)] gap-8 text-xs sm:text-sm text-nightTextSoft">
+        <div className="grid lg:grid-cols-2 gap-8 text-xs sm:text-sm text-nightTextSoft">
           <div className="space-y-4">
             <h3 className="font-serifDisplay text-2xl sm:text-3xl text-amberSoft">
-              Set 1 — Scene Details
+              Set 1 — Scene Details · Images only for reference
             </h3>
 
             {/* Location Description */}
@@ -918,7 +957,11 @@ const App: React.FC = () => {
                 representing everyday urban life before the emotional journey of
                 the story begins.
               </p>
-              <PlaceholderImage label="Set 1 · Location Reference" />
+              <img
+                src="/stills/set1-location-reference.jpg"
+                alt="Set 1 · Location Reference"
+                className="w-full h-full object-cover rounded-3xl"
+              />
             </div>
 
             {/* Shot Details (5W1H) */}
@@ -967,23 +1010,32 @@ const App: React.FC = () => {
                 <span className="font-semibold">Kabir:</span> Relaxed
                 streetwear such as a hoodie or denim jacket.
               </p>
-              <PlaceholderImage label="Set 1 · Costume Reference" />
+              <img
+                src="/stills/set1-costume-reference.jpg"
+                alt="Set 1 · Costume Reference"
+                className="w-full h-full object-cover rounded-3xl"
+              />
             </div>
 
-            {/* Props */}
+            {/* Dialogue Script – moved below Costume on left */}
             <div className="space-y-2 border-t border-nightTextSoft/25 pt-3 mt-3">
               <p className="uppercase tracking-[0.22em] text-amberSoft/90">
-                Props
+                Dialogue Script
               </p>
-              <ul className="space-y-1 list-disc list-inside">
-                <li>Café tables and chairs</li>
-                <li>Coffee cups</li>
-                <li>Streetlights</li>
-                <li>Bags and phones</li>
-                <li>Pedestrians walking past</li>
-              </ul>
-              <PlaceholderImage label="Set 1 · Props Reference" />
+              <p>
+                <span className="font-semibold">Kabir:</span> “Aisha? Wait… is
+                that actually you?”
+              </p>
+              <p>
+                <span className="font-semibold">Aisha:</span> “Kabir? I can’t
+                believe it’s been this long.”
+              </p>
+              <p>
+                <span className="font-semibold">Kabir:</span> “Yeah… I guess
+                life just happened.”
+              </p>
             </div>
+
           </div>
 
           <div className="space-y-4">
@@ -1013,7 +1065,30 @@ const App: React.FC = () => {
                 establishing shots transitioning into closer shots to emphasise
                 emotional reactions.
               </p>
-              <PlaceholderImage label="Set 1 · Lighting Reference" />
+              <img
+                src="/stills/set1-lighting-reference.jpg"
+                alt="Set 1 · Lighting Reference"
+                className="w-full h-full object-cover rounded-3xl"
+              />
+            </div>
+
+            {/* Props (moved to right column to balance layout) */}
+            <div className="space-y-2 border-t border-nightTextSoft/25 pt-3 mt-3">
+              <p className="uppercase tracking-[0.22em] text-amberSoft/90">
+                Props
+              </p>
+              <ul className="space-y-1 list-disc list-inside">
+                <li>Café tables and chairs</li>
+                <li>Coffee cups</li>
+                <li>Streetlights</li>
+                <li>Bags and phones</li>
+                <li>Pedestrians walking past</li>
+              </ul>
+              <img
+                src="/stills/set1-props-reference.jpg"
+                alt="Set 1 · Props Reference"
+                className="w-full h-full object-cover rounded-3xl"
+              />
             </div>
 
             {/* Sound & Music */}
@@ -1035,25 +1110,6 @@ const App: React.FC = () => {
               </p>
             </div>
 
-            {/* Dialogue Script */}
-            <div className="space-y-2 border-t border-nightTextSoft/25 pt-3 mt-3">
-              <p className="uppercase tracking-[0.22em] text-amberSoft/90">
-                Dialogue Script
-              </p>
-              <p>
-                <span className="font-semibold">Kabir:</span> “Aisha? Wait… is
-                that actually you?”
-              </p>
-              <p>
-                <span className="font-semibold">Aisha:</span> “Kabir? I can’t
-                believe it’s been this long.”
-              </p>
-              <p>
-                <span className="font-semibold">Kabir:</span> “Yeah… I guess
-                life just happened.”
-              </p>
-            </div>
-
             {/* Aural Design */}
             <div className="space-y-2 border-t border-nightTextSoft/25 pt-3 mt-3">
               <p className="uppercase tracking-[0.22em] text-amberSoft/90">
@@ -1067,13 +1123,6 @@ const App: React.FC = () => {
               </ul>
             </div>
 
-            {/* Moodboard */}
-            <div className="space-y-2 border-t border-nightTextSoft/25 pt-3 mt-3">
-              <p className="uppercase tracking-[0.22em] text-amberSoft/90">
-                Moodboard
-              </p>
-              <PlaceholderImage label="Set 1 · Moodboard Images" />
-            </div>
           </div>
         </div>
       </SlideSection>
@@ -1171,10 +1220,10 @@ const App: React.FC = () => {
         slideNumber={10}
         title="Set 2 · Scene Details"
       >
-        <div className="grid lg:grid-cols-[1.3fr_minmax(0,1.2fr)] gap-8 text-xs sm:text-sm text-nightTextSoft">
+        <div className="grid lg:grid-cols-2 gap-8 text-xs sm:text-sm text-nightTextSoft">
           <div className="space-y-4">
             <h3 className="font-serifDisplay text-2xl sm:text-3xl text-amberSoft">
-              Set 2 — Scene Details
+              Set 2 — Scene Details · Images only for reference
             </h3>
             <div className="space-y-2">
               <p className="uppercase tracking-[0.22em] text-amberSoft/90">
@@ -1189,7 +1238,11 @@ const App: React.FC = () => {
                 calm and intimate, creating the perfect space for a meaningful
                 conversation.
               </p>
-              <PlaceholderImage label="Set 2 · Café Location Reference" />
+              <img
+                src="/stills/set2-location-reference.jpg"
+                alt="Set 2 · Café Location Reference"
+                className="w-full h-full object-cover rounded-3xl"
+              />
             </div>
             <div className="space-y-2 border-t border-nightTextSoft/25 pt-3 mt-3">
               <p className="uppercase tracking-[0.22em] text-amberSoft/90">
@@ -1236,20 +1289,28 @@ const App: React.FC = () => {
                 such as a hoodie or jacket, leaning back comfortably as he
                 begins joking and reminiscing.
               </p>
-              <PlaceholderImage label="Set 2 · Costume Reference" />
+              <img
+                src="/stills/set1-costume-reference.jpg"
+                alt="Set 2 · Costume Reference"
+                className="w-full h-full object-cover rounded-3xl"
+              />
             </div>
             <div className="space-y-2 border-t border-nightTextSoft/25 pt-3 mt-3">
               <p className="uppercase tracking-[0.22em] text-amberSoft/90">
-                Props
+                Dialogue Script
               </p>
-              <ul className="space-y-1 list-disc list-inside">
-                <li>Coffee cups</li>
-                <li>Table and chairs</li>
-                <li>Phone on table</li>
-                <li>Café menu</li>
-                <li>Sugar packets</li>
-              </ul>
-              <PlaceholderImage label="Set 2 · Prop Reference" />
+              <p>
+                <span className="font-semibold">Aisha:</span> “Do you ever miss
+                how simple things used to be?”
+              </p>
+              <p>
+                <span className="font-semibold">Kabir:</span> “Yeah… sometimes I
+                wish we could go back to those days.”
+              </p>
+              <p>
+                <span className="font-semibold">Kabir (after a pause):</span>{' '}
+                “You remember our old adda?”
+              </p>
             </div>
           </div>
           <div className="space-y-4">
@@ -1275,7 +1336,11 @@ const App: React.FC = () => {
                 <span className="font-semibold">Camera style:</span> Two-shots
                 for dialogue and close-ups for emotional moments.
               </p>
-              <PlaceholderImage label="Set 2 · Lighting Reference" />
+              <img
+                src="/stills/set2-lighting-reference.jpg"
+                alt="Set 2 · Lighting Reference"
+                className="w-full h-full object-cover rounded-3xl"
+              />
             </div>
             <div className="space-y-2 border-t border-nightTextSoft/25 pt-3 mt-3">
               <p className="uppercase tracking-[0.22em] text-amberSoft/90">
@@ -1290,22 +1355,23 @@ const App: React.FC = () => {
               <p className="font-semibold pt-1">Music:</p>
               <p>Soft instrumental background music with a nostalgic tone.</p>
             </div>
+            {/* Props – placed on right to balance with dialogue on left */}
             <div className="space-y-2 border-t border-nightTextSoft/25 pt-3 mt-3">
               <p className="uppercase tracking-[0.22em] text-amberSoft/90">
-                Dialogue Script
+                Props
               </p>
-              <p>
-                <span className="font-semibold">Aisha:</span> “Do you ever miss
-                how simple things used to be?”
-              </p>
-              <p>
-                <span className="font-semibold">Kabir:</span> “Yeah… sometimes I
-                wish we could go back to those days.”
-              </p>
-              <p>
-                <span className="font-semibold">Kabir (after a pause):</span>{' '}
-                “You remember our old adda?”
-              </p>
+              <ul className="space-y-1 list-disc list-inside">
+                <li>Coffee cups</li>
+                <li>Table and chairs</li>
+                <li>Phone on table</li>
+                <li>Café menu</li>
+                <li>Sugar packets</li>
+              </ul>
+              <img
+                src="/stills/set2-props-reference.jpg"
+                alt="Set 2 · Props Reference"
+                className="w-full h-full object-cover rounded-3xl"
+              />
             </div>
             <div className="space-y-2 border-t border-nightTextSoft/25 pt-3 mt-3">
               <p className="uppercase tracking-[0.22em] text-amberSoft/90">
@@ -1317,12 +1383,6 @@ const App: React.FC = () => {
                 <li>Quiet conversations in the background</li>
                 <li>Door bell sound when customers enter</li>
               </ul>
-            </div>
-            <div className="space-y-2 border-t border-nightTextSoft/25 pt-3 mt-3">
-              <p className="uppercase tracking-[0.22em] text-amberSoft/90">
-                Moodboard
-              </p>
-              <PlaceholderImage label="Set 2 · Café Moodboard Images" />
             </div>
           </div>
         </div>
@@ -1427,11 +1487,13 @@ const App: React.FC = () => {
         slideNumber={12}
         title="Set 3 · Scene Details"
       >
-        <div className="grid lg:grid-cols-[1.3fr_minmax(0,1.2fr)] gap-8 text-xs sm:text-sm text-nightTextSoft">
+        <div className="grid lg:grid-cols-2 gap-8 text-xs sm:text-sm text-nightTextSoft">
           <div className="space-y-4">
             <h3 className="font-serifDisplay text-2xl sm:text-3xl text-amberSoft">
-              Set 3 — Scene Details
+              Set 3 — Scene Details · Images only for reference
             </h3>
+
+            {/* Location Description */}
             <div className="space-y-2">
               <p className="uppercase tracking-[0.22em] text-amberSoft/90">
                 Location Description
@@ -1449,8 +1511,14 @@ const App: React.FC = () => {
                 This place represents their childhood dreams and the time they
                 spent together before life became complicated.
               </p>
-              <PlaceholderImage label="Set 3 · Location Reference" />
+              <img
+                src="/stills/set3-location-reference.jpg"
+                alt="Set 3 · Location Reference"
+                className="w-full h-full object-cover rounded-3xl"
+              />
             </div>
+
+            {/* Shot Details (5W1H) */}
             <div className="space-y-2 border-t border-nightTextSoft/25 pt-3 mt-3">
               <p className="uppercase tracking-[0.22em] text-amberSoft/90">
                 Shot Details (5W1H)
@@ -1482,6 +1550,8 @@ const App: React.FC = () => {
                 </li>
               </ul>
             </div>
+
+            {/* Costume & Appearance */}
             <div className="space-y-2 border-t border-nightTextSoft/25 pt-3 mt-3">
               <p className="uppercase tracking-[0.22em] text-amberSoft/90">
                 Costume &amp; Appearance
@@ -1495,59 +1565,14 @@ const App: React.FC = () => {
                 <span className="font-semibold">Kabir:</span> Casual clothing,
                 sleeves rolled up or jacket slightly dusty from the environment.
               </p>
-              <PlaceholderImage label="Set 3 · Costume Reference" />
+              <img
+                src="/stills/set3-costume-reference.jpg"
+                alt="Set 3 · Costume Reference"
+                className="w-full h-full object-cover rounded-3xl"
+              />
             </div>
-            <div className="space-y-2 border-t border-nightTextSoft/25 pt-3 mt-3">
-              <p className="uppercase tracking-[0.22em] text-amberSoft/90">
-                Props
-              </p>
-              <ul className="space-y-1 list-disc list-inside">
-                <li>Flashlight or phone light</li>
-                <li>Broken construction materials</li>
-                <li>Old railing and stairs</li>
-                <li>Dust and debris on the floor</li>
-              </ul>
-              <PlaceholderImage label="Set 3 · Prop Reference" />
-            </div>
-          </div>
-          <div className="space-y-4">
-            <div className="space-y-2">
-              <p className="uppercase tracking-[0.22em] text-amberSoft/90">
-                Visual Tone &amp; Mood
-              </p>
-              <p>
-                Nostalgic and adventurous. The scene feels slightly mysterious
-                but also playful, as the characters begin to behave like kids
-                again.
-              </p>
-            </div>
-            <div className="space-y-2 border-t border-nightTextSoft/25 pt-3 mt-3">
-              <p className="uppercase tracking-[0.22em] text-amberSoft/90">
-                Cinematography &amp; Lighting
-              </p>
-              <p>
-                <span className="font-semibold">Lighting:</span> Low light with
-                soft moonlight entering through open spaces in the building.
-              </p>
-              <p>
-                <span className="font-semibold">Camera style:</span> Wide shots
-                and tracking shots to emphasise exploration and movement.
-              </p>
-              <PlaceholderImage label="Set 3 · Lighting Reference" />
-            </div>
-            <div className="space-y-2 border-t border-nightTextSoft/25 pt-3 mt-3">
-              <p className="uppercase tracking-[0.22em] text-amberSoft/90">
-                Sound &amp; Music
-              </p>
-              <p className="font-semibold">Ambient sounds:</p>
-              <ul className="space-y-1 list-disc list-inside">
-                <li>Footsteps echoing</li>
-                <li>Wind passing through empty spaces</li>
-                <li>Distant city sounds</li>
-              </ul>
-              <p className="font-semibold pt-1">Music:</p>
-              <p>Soft nostalgic instrumental music that slowly builds.</p>
-            </div>
+
+            {/* Dialogue Script – moved under Costume on left */}
             <div className="space-y-2 border-t border-nightTextSoft/25 pt-3 mt-3">
               <p className="uppercase tracking-[0.22em] text-amberSoft/90">
                 Dialogue Script
@@ -1565,6 +1590,75 @@ const App: React.FC = () => {
                 now.”
               </p>
             </div>
+          </div>
+
+          <div className="space-y-4">
+            {/* Visual Tone & Mood */}
+            <div className="space-y-2">
+              <p className="uppercase tracking-[0.22em] text-amberSoft/90">
+                Visual Tone &amp; Mood
+              </p>
+              <p>
+                Nostalgic and adventurous. The scene feels slightly mysterious
+                but also playful, as the characters begin to behave like kids
+                again.
+              </p>
+            </div>
+
+            {/* Cinematography & Lighting */}
+            <div className="space-y-2 border-t border-nightTextSoft/25 pt-3 mt-3">
+              <p className="uppercase tracking-[0.22em] text-amberSoft/90">
+                Cinematography &amp; Lighting
+              </p>
+              <p>
+                <span className="font-semibold">Lighting:</span> Low light with
+                soft moonlight entering through open spaces in the building.
+              </p>
+              <p>
+                <span className="font-semibold">Camera style:</span> Wide shots
+                and tracking shots to emphasise exploration and movement.
+              </p>
+              <img
+                src="/stills/set3-lighting-reference.jpg"
+                alt="Set 3 · Lighting Reference"
+                className="w-full h-full object-cover rounded-3xl"
+              />
+            </div>
+
+            {/* Props – moved to right column */}
+            <div className="space-y-2 border-t border-nightTextSoft/25 pt-3 mt-3">
+              <p className="uppercase tracking-[0.22em] text-amberSoft/90">
+                Props
+              </p>
+              <ul className="space-y-1 list-disc list-inside">
+                <li>Flashlight or phone light</li>
+                <li>Broken construction materials</li>
+                <li>Old railing and stairs</li>
+                <li>Dust and debris on the floor</li>
+              </ul>
+              <img
+                src="/stills/set3-props-reference.jpg"
+                alt="Set 3 · Props Reference"
+                className="w-full h-full object-cover rounded-3xl"
+              />
+            </div>
+
+            {/* Sound & Music */}
+            <div className="space-y-2 border-t border-nightTextSoft/25 pt-3 mt-3">
+              <p className="uppercase tracking-[0.22em] text-amberSoft/90">
+                Sound &amp; Music
+              </p>
+              <p className="font-semibold">Ambient sounds:</p>
+              <ul className="space-y-1 list-disc list-inside">
+                <li>Footsteps echoing</li>
+                <li>Wind passing through empty spaces</li>
+                <li>Distant city sounds</li>
+              </ul>
+              <p className="font-semibold pt-1">Music:</p>
+              <p>Soft nostalgic instrumental music that slowly builds.</p>
+            </div>
+
+            {/* Aural Design */}
             <div className="space-y-2 border-t border-nightTextSoft/25 pt-3 mt-3">
               <p className="uppercase tracking-[0.22em] text-amberSoft/90">
                 Aural Design
@@ -1575,12 +1669,6 @@ const App: React.FC = () => {
                 <li>Distant traffic sounds</li>
                 <li>Loose metal or debris shifting</li>
               </ul>
-            </div>
-            <div className="space-y-2 border-t border-nightTextSoft/25 pt-3 mt-3">
-              <p className="uppercase tracking-[0.22em] text-amberSoft/90">
-                Moodboard
-              </p>
-              <PlaceholderImage label="Set 3 · Abandoned Building Moodboard" />
             </div>
           </div>
         </div>
@@ -1681,11 +1769,13 @@ const App: React.FC = () => {
         slideNumber={14}
         title="Set 4 · Scene Details"
       >
-        <div className="grid lg:grid-cols-[1.3fr_minmax(0,1.2fr)] gap-8 text-xs sm:text-sm text-nightTextSoft">
+        <div className="grid lg:grid-cols-2 gap-8 text-xs sm:text-sm text-nightTextSoft">
           <div className="space-y-4">
             <h3 className="font-serifDisplay text-2xl sm:text-3xl text-amberSoft">
-              Set 4 — Scene Details
+              Set 4 — Scene Details · Images only for reference
             </h3>
+
+            {/* Location Description */}
             <div className="space-y-2">
               <p className="uppercase tracking-[0.22em] text-amberSoft/90">
                 Location Description
@@ -1699,8 +1789,14 @@ const App: React.FC = () => {
                 alarm sound transform the quiet nostalgic setting into a moment
                 of panic and urgency.
               </p>
-              <PlaceholderImage label="Set 4 · Location Reference" />
+              <img
+                src="/stills/set4-location-reference.jpg"
+                alt="Set 4 · Location Reference"
+                className="w-full h-full object-cover rounded-3xl"
+              />
             </div>
+
+            {/* Shot Details (5W1H) */}
             <div className="space-y-2">
               <p className="uppercase tracking-[0.22em] text-amberSoft/90">
                 Shot Details (5W1H)
@@ -1731,6 +1827,8 @@ const App: React.FC = () => {
                 </li>
               </ul>
             </div>
+
+            {/* Costume & Appearance */}
             <div className="space-y-2">
               <p className="uppercase tracking-[0.22em] text-amberSoft/90">
                 Costume &amp; Appearance
@@ -1743,58 +1841,14 @@ const App: React.FC = () => {
                 <span className="font-semibold">Kabir:</span> Jacket or hoodie
                 slightly dusty, showing the physical action of the scene.
               </p>
-              <PlaceholderImage label="Set 4 · Costume Reference" />
+              <img
+                src="/stills/set3-costume-reference.jpg"
+                alt="Set 4 · Costume Reference"
+                className="w-full h-full object-cover rounded-3xl"
+              />
             </div>
-            <div className="space-y-2">
-              <p className="uppercase tracking-[0.22em] text-amberSoft/90">
-                Props
-              </p>
-              <ul className="space-y-1 list-disc list-inside">
-                <li>Security alarm light</li>
-                <li>Broken walls or pillars for hiding</li>
-                <li>Staircases and corridors</li>
-                <li>Dust and debris</li>
-              </ul>
-              <PlaceholderImage label="Set 4 · Prop Reference" />
-            </div>
-          </div>
-          <div className="space-y-4">
-            <div className="space-y-2">
-              <p className="uppercase tracking-[0.22em] text-amberSoft/90">
-                Visual Tone &amp; Mood
-              </p>
-              <p>
-                Chaotic yet humorous. The tension of getting caught is balanced
-                by their laughter and childish behavior.
-              </p>
-            </div>
-            <div className="space-y-2">
-              <p className="uppercase tracking-[0.22em] text-amberSoft/90">
-                Cinematography &amp; Lighting
-              </p>
-              <p>
-                <span className="font-semibold">Lighting:</span> Dim interior
-                lighting with flashing red alarm light.
-              </p>
-              <p>
-                <span className="font-semibold">Camera style:</span> Handheld
-                camera and quick cuts to emphasise panic and movement.
-              </p>
-              <PlaceholderImage label="Set 4 · Lighting Reference" />
-            </div>
-            <div className="space-y-2">
-              <p className="uppercase tracking-[0.22em] text-amberSoft/90">
-                Sound &amp; Music
-              </p>
-              <p className="font-semibold">Ambient sounds:</p>
-              <ul className="space-y-1 list-disc list-inside">
-                <li>Loud alarm sound</li>
-                <li>Running footsteps</li>
-                <li>Echoes in the building</li>
-              </ul>
-              <p className="font-semibold pt-1">Music:</p>
-              <p>Fast-paced playful instrumental music.</p>
-            </div>
+
+            {/* Dialogue Script – moved under Costume on left */}
             <div className="space-y-2">
               <p className="uppercase tracking-[0.22em] text-amberSoft/90">
                 Dialogue Script
@@ -1815,6 +1869,8 @@ const App: React.FC = () => {
                 <span className="font-semibold">Kabir:</span> “Relax… just run!”
               </p>
             </div>
+
+            {/* Aural Design – moved under Dialogue on left (Slide 14 only) */}
             <div className="space-y-2">
               <p className="uppercase tracking-[0.22em] text-amberSoft/90">
                 Aural Design
@@ -1826,11 +1882,71 @@ const App: React.FC = () => {
                 <li>Whispered arguments</li>
               </ul>
             </div>
+          </div>
+
+          <div className="space-y-4">
+            {/* Visual Tone & Mood */}
             <div className="space-y-2">
               <p className="uppercase tracking-[0.22em] text-amberSoft/90">
-                Moodboard
+                Visual Tone &amp; Mood
               </p>
-              <PlaceholderImage label="Set 4 · Chaos Moodboard" />
+              <p>
+                Chaotic yet humorous. The tension of getting caught is balanced
+                by their laughter and childish behavior.
+              </p>
+            </div>
+
+            {/* Cinematography & Lighting */}
+            <div className="space-y-2">
+              <p className="uppercase tracking-[0.22em] text-amberSoft/90">
+                Cinematography &amp; Lighting
+              </p>
+              <p>
+                <span className="font-semibold">Lighting:</span> Dim interior
+                lighting with flashing red alarm light.
+              </p>
+              <p>
+                <span className="font-semibold">Camera style:</span> Handheld
+                camera and quick cuts to emphasise panic and movement.
+              </p>
+              <img
+                src="/stills/set4-lighting-reference.jpg"
+                alt="Set 4 · Lighting Reference"
+                className="w-full h-full object-cover rounded-3xl"
+              />
+            </div>
+
+            {/* Props – moved to right column */}
+            <div className="space-y-2">
+              <p className="uppercase tracking-[0.22em] text-amberSoft/90">
+                Props
+              </p>
+              <ul className="space-y-1 list-disc list-inside">
+                <li>Security alarm light</li>
+                <li>Broken walls or pillars for hiding</li>
+                <li>Staircases and corridors</li>
+                <li>Dust and debris</li>
+              </ul>
+              <img
+                src="/stills/set4-props-reference.jpg"
+                alt="Set 4 · Props Reference"
+                className="w-full h-full object-cover rounded-3xl"
+              />
+            </div>
+
+            {/* Sound & Music */}
+            <div className="space-y-2">
+              <p className="uppercase tracking-[0.22em] text-amberSoft/90">
+                Sound &amp; Music
+              </p>
+              <p className="font-semibold">Ambient sounds:</p>
+              <ul className="space-y-1 list-disc list-inside">
+                <li>Loud alarm sound</li>
+                <li>Running footsteps</li>
+                <li>Echoes in the building</li>
+              </ul>
+              <p className="font-semibold pt-1">Music:</p>
+              <p>Fast-paced playful instrumental music.</p>
             </div>
           </div>
         </div>
@@ -1933,11 +2049,13 @@ const App: React.FC = () => {
         slideNumber={16}
         title="Set 5 · Scene Details"
       >
-        <div className="grid lg:grid-cols-[1.3fr_minmax(0,1.2fr)] gap-8 text-xs sm:text-sm text-nightTextSoft">
+        <div className="grid lg:grid-cols-2 gap-8 text-xs sm:text-sm text-nightTextSoft">
           <div className="space-y-4">
             <h3 className="font-serifDisplay text-2xl sm:text-3xl text-amberSoft">
-              Set 5 — Scene Details
+              Set 5 — Scene Details · Images only for reference
             </h3>
+
+            {/* Location Description */}
             <div className="space-y-2">
               <p className="uppercase tracking-[0.22em] text-amberSoft/90">
                 Location Description
@@ -1954,8 +2072,14 @@ const App: React.FC = () => {
                 This location represents the emotional closure of the story and
                 the beginning of a renewed friendship.
               </p>
-              <PlaceholderImage label="Set 5 · Location Reference" />
+              <img
+                src="/stills/set5-location-reference.jpg"
+                alt="Set 5 · Location Reference"
+                className="w-full h-full object-cover rounded-3xl"
+              />
             </div>
+
+            {/* Shot Details (5W1H) */}
             <div className="space-y-2">
               <p className="uppercase tracking-[0.22em] text-amberSoft/90">
                 Shot Details (5W1H)
@@ -1989,6 +2113,8 @@ const App: React.FC = () => {
                 </li>
               </ul>
             </div>
+
+            {/* Costume & Appearance */}
             <div className="space-y-2">
               <p className="uppercase tracking-[0.22em] text-amberSoft/90">
                 Costume &amp; Appearance
@@ -2006,61 +2132,14 @@ const App: React.FC = () => {
                 clothing that reflects familiarity but also shows the passage of
                 time.
               </p>
-              <PlaceholderImage label="Set 5 · Costume Reference" />
+              <img
+                src="/stills/set5-costume-reference.jpg"
+                alt="Set 5 · Costume Reference"
+                className="w-full h-full object-cover rounded-3xl"
+              />
             </div>
-            <div className="space-y-2">
-              <p className="uppercase tracking-[0.22em] text-amberSoft/90">
-                Props
-              </p>
-              <ul className="space-y-1 list-disc list-inside">
-                <li>Abandoned building exterior</li>
-                <li>Staircase entrance</li>
-                <li>Small debris or construction materials</li>
-                <li>Personal bags</li>
-              </ul>
-              <PlaceholderImage label="Set 5 · Prop Reference" />
-            </div>
-          </div>
-          <div className="space-y-4">
-            <div className="space-y-2">
-              <p className="uppercase tracking-[0.22em] text-amberSoft/90">
-                Visual Tone &amp; Mood
-              </p>
-              <p>
-                Calm, reflective, and hopeful. The sunrise symbolises a new
-                beginning and the restoration of their friendship.
-              </p>
-            </div>
-            <div className="space-y-2">
-              <p className="uppercase tracking-[0.22em] text-amberSoft/90">
-                Cinematography &amp; Lighting
-              </p>
-              <p>
-                <span className="font-semibold">Lighting:</span> Soft natural
-                sunrise lighting creating a warm glow.
-              </p>
-              <p>
-                <span className="font-semibold">Camera style:</span> Wide
-                establishing shots combined with medium reaction shots.
-              </p>
-              <PlaceholderImage label="Set 5 · Lighting Reference" />
-            </div>
-            <div className="space-y-2">
-              <p className="uppercase tracking-[0.22em] text-amberSoft/90">
-                Sound &amp; Music
-              </p>
-              <p className="font-semibold">Ambient sounds:</p>
-              <ul className="space-y-1 list-disc list-inside">
-                <li>Morning birds</li>
-                <li>Soft wind</li>
-                <li>Distant city waking up</li>
-              </ul>
-              <p className="font-semibold pt-1">Music:</p>
-              <p>
-                Gentle emotional instrumental music building toward the reunion
-                moment.
-              </p>
-            </div>
+
+            {/* Dialogue Script – moved under Costume on left */}
             <div className="space-y-2">
               <p className="uppercase tracking-[0.22em] text-amberSoft/90">
                 Dialogue Script
@@ -2078,6 +2157,77 @@ const App: React.FC = () => {
               </p>
               <p>(The three laugh as the tension disappears.)</p>
             </div>
+          </div>
+
+          <div className="space-y-4">
+            {/* Visual Tone & Mood */}
+            <div className="space-y-2">
+              <p className="uppercase tracking-[0.22em] text-amberSoft/90">
+                Visual Tone &amp; Mood
+              </p>
+              <p>
+                Calm, reflective, and hopeful. The sunrise symbolises a new
+                beginning and the restoration of their friendship.
+              </p>
+            </div>
+
+            {/* Cinematography & Lighting */}
+            <div className="space-y-2">
+              <p className="uppercase tracking-[0.22em] text-amberSoft/90">
+                Cinematography &amp; Lighting
+              </p>
+              <p>
+                <span className="font-semibold">Lighting:</span> Soft natural
+                sunrise lighting creating a warm glow.
+              </p>
+              <p>
+                <span className="font-semibold">Camera style:</span> Wide
+                establishing shots combined with medium reaction shots.
+              </p>
+              <img
+                src="/stills/set5-lighting-reference.jpg"
+                alt="Set 5 · Lighting Reference"
+                className="w-full h-full object-cover rounded-3xl"
+              />
+            </div>
+
+            {/* Props – moved to right column */}
+            <div className="space-y-2">
+              <p className="uppercase tracking-[0.22em] text-amberSoft/90">
+                Props
+              </p>
+              <ul className="space-y-1 list-disc list-inside">
+                <li>Abandoned building exterior</li>
+                <li>Staircase entrance</li>
+                <li>Small debris or construction materials</li>
+                <li>Personal bags</li>
+              </ul>
+              <img
+                src="/stills/set5-props-reference.jpg"
+                alt="Set 5 · Props Reference"
+                className="w-full h-full object-cover rounded-3xl"
+              />
+            </div>
+
+            {/* Sound & Music */}
+            <div className="space-y-2">
+              <p className="uppercase tracking-[0.22em] text-amberSoft/90">
+                Sound &amp; Music
+              </p>
+              <p className="font-semibold">Ambient sounds:</p>
+              <ul className="space-y-1 list-disc list-inside">
+                <li>Morning birds</li>
+                <li>Soft wind</li>
+                <li>Distant city waking up</li>
+              </ul>
+              <p className="font-semibold pt-1">Music:</p>
+              <p>
+                Gentle emotional instrumental music building toward the reunion
+                moment.
+              </p>
+            </div>
+
+            {/* Aural Design */}
             <div className="space-y-2">
               <p className="uppercase tracking-[0.22em] text-amberSoft/90">
                 Aural Design
@@ -2089,53 +2239,14 @@ const App: React.FC = () => {
                 <li>Friends laughing</li>
               </ul>
             </div>
-            <div className="space-y-2">
-              <p className="uppercase tracking-[0.22em] text-amberSoft/90">
-                Moodboard
-              </p>
-              <PlaceholderImage label="Set 5 · Sunrise Reunion Moodboard" />
-            </div>
-          </div>
-        </div>
-      </SlideSection>
-
-      {/* NEW SLIDE — VISUAL MOODBOARD */}
-      <SlideSection
-        id="slide-17"
-        slideNumber={17}
-        title="Visual Moodboard"
-      >
-        <div className="space-y-6 text-xs sm:text-sm text-nightTextSoft">
-          <h3 className="font-serifDisplay text-2xl sm:text-3xl text-amberSoft">
-            Visual Moodboard
-          </h3>
-          <div className="max-w-6xl mx-auto space-y-8">
-            <div className="grid md:grid-cols-2 gap-6 items-stretch">
-              <div>
-                <div className="relative w-full aspect-[4/3] rounded-3xl border border-beigeMuted/35 bg-gradient-to-br from-[#151515] via-[#101015] to-[#070708] flex items-center justify-center text-[0.7rem] sm:text-xs text-beigeMuted uppercase tracking-[0.25em] overflow-hidden shadow-glow-amber/40">
-                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_0,rgba(244,179,90,0.25),transparent_50%),radial-gradient(circle_at_100%_100%,rgba(0,0,0,0.9),transparent_55%)]" />
-                  <span className="relative z-10">
-                    Moodboard · Costume Stills
-                  </span>
-                </div>
-              </div>
-              <div>
-                <div className="relative w-full aspect-[4/3] rounded-3xl border border-beigeMuted/35 bg-gradient-to-br from-[#151515] via-[#101015] to-[#070708] flex items-center justify-center text-[0.7rem] sm:text-xs text-beigeMuted uppercase tracking-[0.25em] overflow-hidden shadow-glow-amber/40">
-                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_0,rgba(244,179,90,0.25),transparent_50%),radial-gradient(circle_at_100%_100%,rgba(0,0,0,0.9),transparent_55%)]" />
-                  <span className="relative z-10">
-                    Moodboard · Location &amp; Lighting
-                  </span>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </SlideSection>
 
       {/* FINAL SLIDE — QUOTE / CLOSING */}
       <SlideSection
-        id="slide-18"
-        slideNumber={18}
+        id="slide-17"
+        slideNumber={17}
         title="Final Quote · Closing"
         align="center"
         scrollable={false}
@@ -2157,7 +2268,11 @@ const App: React.FC = () => {
           </div>
 
           <div className="relative w-full max-w-lg mt-10 opacity-75">
-            <PlaceholderImage label="Final Frame — Three Friends Walking Away Under Morning Sky" />
+            <img
+              src="/stills/final-frame-three-friends-morning-sky.jpg"
+              alt="Final Frame — Three friends walking away under morning sky"
+              className="w-full h-full object-cover rounded-3xl"
+            />
           </div>
         </div>
       </SlideSection>
