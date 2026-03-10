@@ -390,7 +390,13 @@ const App: React.FC = () => {
             {/* KABIR */}
             <article className="relative space-y-4 bg-gradient-to-br from-nightMid/80 via-nightEnd/90 to-nightMid/80 border border-nightTextSoft/25 rounded-3xl p-5 sm:p-6 backdrop-blur-sm shadow-[0_0_35px_rgba(15,23,42,0.9)]">
               <div className="pointer-events-none absolute -top-5 left-0 w-14 h-14 rounded-full bg-[radial-gradient(circle,rgba(251,191,36,0.3),transparent_60%)] opacity-70" />
-              <PlaceholderImage label="KABIR — Image Placeholder" />
+              <div className="relative w-full aspect-[4/3] overflow-hidden rounded-3xl">
+                <img
+                  src="/stills/kabir.jpg"
+                  alt="Kabir character reference"
+                  className="w-full h-full object-cover"
+                />
+              </div>
               <div className="relative space-y-1">
                 <p className="font-display tracking-[0.28em] text-sm text-nightText drop-shadow-[0_0_25px_rgba(199,210,254,0.6)]">
                   KABIR
@@ -416,7 +422,13 @@ const App: React.FC = () => {
             {/* ROHAN */}
             <article className="relative space-y-4 bg-gradient-to-br from-nightMid/80 via-nightEnd/90 to-nightMid/80 border border-nightTextSoft/25 rounded-3xl p-5 sm:p-6 backdrop-blur-sm shadow-[0_0_35px_rgba(15,23,42,0.9)]">
               <div className="pointer-events-none absolute -bottom-6 right-0 w-16 h-16 rounded-full bg-[radial-gradient(circle,rgba(148,163,184,0.45),transparent_60%)] opacity-80" />
-              <PlaceholderImage label="ROHAN — Image Placeholder" />
+              <div className="relative w-full aspect-[4/3] overflow-hidden rounded-3xl">
+                <img
+                  src="/stills/rohan.jpg"
+                  alt="Rohan character reference"
+                  className="w-full h-full object-cover"
+                />
+              </div>
               <div className="relative space-y-1">
                 <p className="font-display tracking-[0.28em] text-sm text-nightText drop-shadow-[0_0_25px_rgba(199,210,254,0.6)]">
                   ROHAN
@@ -889,7 +901,13 @@ const App: React.FC = () => {
                 Wide shot of the evening street with a glowing café and people
                 walking by.
               </p>
-              <PlaceholderImage label="Set 1 · Shot 1 — Street Establishing" />
+              <div className="relative w-full aspect-[16/9] rounded-3xl overflow-hidden border border-beigeMuted/35 shadow-glow-amber/40">
+                <img
+                  src="/stills/set1-location-reference.jpg"
+                  alt="Set 1 · Shot 1 — Street Establishing"
+                  className="h-full w-full object-cover"
+                />
+              </div>
             </div>
 
             {/* Shot 2 */}
@@ -901,7 +919,13 @@ const App: React.FC = () => {
                 Medium shot as Aisha walks past Kabir and they suddenly notice
                 each other.
               </p>
-              <PlaceholderImage label="Set 1 · Shot 2 — Encounter Moment" />
+              <div className="relative w-full aspect-[16/9] rounded-3xl overflow-hidden border border-beigeMuted/35 shadow-glow-amber/40">
+                <img
+                  src="/stills/set1-shot2-encounter-moment.jpg"
+                  alt="Set 1 · Shot 2 — Encounter Moment"
+                  className="h-full w-full object-cover"
+                />
+              </div>
             </div>
 
             {/* Shot 3 */}
@@ -913,7 +937,13 @@ const App: React.FC = () => {
                 Close-up reaction shots as both process the surprise and
                 recognition.
               </p>
-              <PlaceholderImage label="Set 1 · Shot 3 — Reaction Close-Up" />
+              <div className="relative w-full aspect-[16/9] rounded-3xl overflow-hidden border border-beigeMuted/35 shadow-glow-amber/40">
+                <img
+                  src="/stills/set1-shot3-reaction-closeup.jpg"
+                  alt="Set 1 · Shot 3 — Reaction Close-Up"
+                  className="h-full w-full object-cover"
+                />
+              </div>
             </div>
 
             {/* Shot 4 */}
@@ -925,7 +955,13 @@ const App: React.FC = () => {
                 Over-the-shoulder shot as they sit at a café table starting
                 their conversation.
               </p>
-              <PlaceholderImage label="Set 1 · Shot 4 — Café Conversation" />
+              <div className="relative w-full aspect-[16/9] rounded-3xl overflow-hidden border border-beigeMuted/35 shadow-glow-amber/40">
+                <img
+                  src="/stills/set1-shot4-cafe-conversation.jpg"
+                  alt="Set 1 · Shot 4 — Café Conversation"
+                  className="h-full w-full object-cover"
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -1172,7 +1208,13 @@ const App: React.FC = () => {
                 Wide shot of the café interior showing warm lights, a few
                 customers, and Aisha and Kabir sitting across from each other.
               </p>
-              <PlaceholderImage label="Set 2 · Shot 1 — Café Interior Establishing" />
+              <div className="relative w-full aspect-[16/9] rounded-3xl overflow-hidden border border-beigeMuted/35 shadow-glow-amber/40">
+                <img
+                  src="/stills/set2-location-reference.jpg"
+                  alt="Set 2 · Café Location Reference"
+                  className="h-full w-full object-cover"
+                />
+              </div>
             </div>
 
             {/* Shot 2 */}
@@ -1184,7 +1226,13 @@ const App: React.FC = () => {
                 Medium two-shot of both characters sitting at the table,
                 talking and slowly relaxing.
               </p>
-              <PlaceholderImage label="Set 2 · Shot 2 — Two-Shot Conversation" />
+              <div className="relative w-full aspect-[16/9] rounded-3xl overflow-hidden border border-beigeMuted/35 shadow-glow-amber/40">
+                <img
+                  src="/stills/set1-shot4-cafe-conversation.jpg"
+                  alt="Set 1 · Shot 4 — Café Conversation"
+                  className="h-full w-full object-cover"
+                />
+              </div>
             </div>
 
             {/* Shot 3 */}
@@ -1196,7 +1244,13 @@ const App: React.FC = () => {
                 Close-up of Aisha as she reflects on how life has changed since
                 childhood.
               </p>
-              <PlaceholderImage label="Set 2 · Shot 3 — Emotional Close-Up" />
+              <div className="relative w-full aspect-[16/9] rounded-3xl overflow-hidden border border-beigeMuted/35 shadow-glow-amber/40">
+                <img
+                  src="/stills/set2-shot3-emotional-closeup.jpg"
+                  alt="Set 2 · Shot 3 — Emotional Close-Up"
+                  className="h-full w-full object-cover"
+                />
+              </div>
             </div>
 
             {/* Shot 4 */}
@@ -1208,7 +1262,13 @@ const App: React.FC = () => {
                 Over-the-shoulder shot as Kabir suggests visiting their old
                 hangout — “their usual place.”
               </p>
-              <PlaceholderImage label="Set 2 · Shot 4 — Suggestion Moment" />
+              <div className="relative w-full aspect-[16/9] rounded-3xl overflow-hidden border border-beigeMuted/35 shadow-glow-amber/40">
+                <img
+                  src="/stills/set2-shot4-suggestion-moment.jpg"
+                  alt="Set 2 · Shot 4 — Suggestion Moment"
+                  className="h-full w-full object-cover"
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -1439,7 +1499,13 @@ const App: React.FC = () => {
               <p>
                 Wide shot of the abandoned building under the night sky.
               </p>
-              <PlaceholderImage label="Set 3 · Shot 1 — Exterior Abandoned Building" />
+              <div className="relative w-full aspect-[16/9] rounded-3xl overflow-hidden border border-beigeMuted/35 shadow-glow-amber/40">
+                <img
+                  src="/stills/set3-location-reference.jpg"
+                  alt="Set 3 · Shot 1 — Exterior Building"
+                  className="h-full w-full object-cover"
+                />
+              </div>
             </div>
 
             {/* Shot 2 */}
@@ -1451,7 +1517,13 @@ const App: React.FC = () => {
                 Medium shot as the two friends push open a broken gate or
                 doorway and step inside.
               </p>
-              <PlaceholderImage label="Set 3 · Shot 2 — Entering Building" />
+              <div className="relative w-full aspect-[16/9] rounded-3xl overflow-hidden border border-beigeMuted/35 shadow-glow-amber/40">
+                <img
+                  src="/stills/set3-shot2-entering-building.jpg"
+                  alt="Set 3 · Shot 2 — Entering Building"
+                  className="h-full w-full object-cover"
+                />
+              </div>
             </div>
 
             {/* Shot 3 */}
@@ -1463,7 +1535,13 @@ const App: React.FC = () => {
                 Tracking shot as they walk through dusty corridors and empty
                 rooms, looking around and remembering the past.
               </p>
-              <PlaceholderImage label="Set 3 · Shot 3 — Exploring Interior" />
+              <div className="relative w-full aspect-[16/9] rounded-3xl overflow-hidden border border-beigeMuted/35 shadow-glow-amber/40">
+                <img
+                  src="/stills/set3-shot3-exploring-interior.jpg"
+                  alt="Set 3 · Shot 3 — Exploring Interior"
+                  className="h-full w-full object-cover"
+                />
+              </div>
             </div>
 
             {/* Shot 4 */}
@@ -1475,7 +1553,13 @@ const App: React.FC = () => {
                 Wide or low-angle shot as they run up the staircase laughing
                 like they used to when they were kids.
               </p>
-              <PlaceholderImage label="Set 3 · Shot 4 — Running Upstairs" />
+              <div className="relative w-full aspect-[16/9] rounded-3xl overflow-hidden border border-beigeMuted/35 shadow-glow-amber/40">
+                <img
+                  src="/stills/set3-shot4-running-upstairs.jpg"
+                  alt="Set 3 · Shot 4 — Running Upstairs"
+                  className="h-full w-full object-cover"
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -1722,7 +1806,13 @@ const App: React.FC = () => {
                 Close-up of a blinking alarm light as the loud security alarm
                 suddenly starts.
               </p>
-              <PlaceholderImage label="Set 4 · Shot 1 — Alarm Light Close-Up" />
+              <div className="relative w-full aspect-[16/9] rounded-3xl overflow-hidden border border-beigeMuted/35 shadow-glow-amber/40">
+                <img
+                  src="/stills/set4-shot1-alarm-light-closeup.jpg"
+                  alt="Set 4 · Shot 1 — Alarm Light Close-Up"
+                  className="h-full w-full object-cover"
+                />
+              </div>
             </div>
 
             {/* Shot 2 */}
@@ -1733,7 +1823,13 @@ const App: React.FC = () => {
               <p>
                 Medium shot of Aisha and Kabir reacting in shock and confusion.
               </p>
-              <PlaceholderImage label="Set 4 · Shot 2 — Panic Reaction" />
+              <div className="relative w-full aspect-[16/9] rounded-3xl overflow-hidden border border-beigeMuted/35 shadow-glow-amber/40">
+                <img
+                  src="/stills/set4-shot2-panic-reaction.jpg"
+                  alt="Set 4 · Shot 2 — Panic Reaction"
+                  className="h-full w-full object-cover"
+                />
+              </div>
             </div>
 
             {/* Shot 3 */}
@@ -1745,7 +1841,13 @@ const App: React.FC = () => {
                 Tracking shot of them running through the dusty corridor trying
                 to find an exit.
               </p>
-              <PlaceholderImage label="Set 4 · Shot 3 — Running Through Corridor" />
+              <div className="relative w-full aspect-[16/9] rounded-3xl overflow-hidden border border-beigeMuted/35 shadow-glow-amber/40">
+                <img
+                  src="/stills/set4-shot3-running-corridor.jpg"
+                  alt="Set 4 · Shot 3 — Running Through Corridor"
+                  className="h-full w-full object-cover"
+                />
+              </div>
             </div>
 
             {/* Shot 4 */}
@@ -1757,7 +1859,13 @@ const App: React.FC = () => {
                 Wide shot as they hide behind a wall or pillar, whisper arguing
                 and then laughing uncontrollably.
               </p>
-              <PlaceholderImage label="Set 4 · Shot 4 — Hiding & Laughing" />
+              <div className="relative w-full aspect-[16/9] rounded-3xl overflow-hidden border border-beigeMuted/35 shadow-glow-amber/40">
+                <img
+                  src="/stills/set4-shot4-hiding-laughing.jpg"
+                  alt="Set 4 · Shot 4 — Hiding & Laughing"
+                  className="h-full w-full object-cover"
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -2001,7 +2109,13 @@ const App: React.FC = () => {
                 Wide shot of the abandoned building as the sky begins to
                 brighten with early morning light.
               </p>
-              <PlaceholderImage label="Set 5 · Shot 1 — Sunrise Establishing" />
+              <div className="relative w-full aspect-[16/9] rounded-3xl overflow-hidden border border-beigeMuted/35 shadow-glow-amber/40">
+                <img
+                  src="/stills/set5-location-reference.jpg"
+                  alt="Set 5 · Shot 1 — Sunrise Establishing"
+                  className="h-full w-full object-cover"
+                />
+              </div>
             </div>
 
             {/* Shot 2 */}
@@ -2013,7 +2127,13 @@ const App: React.FC = () => {
                 Medium shot of Aisha and Kabir sitting outside the building,
                 watching the sunrise.
               </p>
-              <PlaceholderImage label="Set 5 · Shot 2 — Quiet Reflection" />
+              <div className="relative w-full aspect-[16/9] rounded-3xl overflow-hidden border border-beigeMuted/35 shadow-glow-amber/40">
+                <img
+                  src="/stills/set5-shot2-quiet-reflection.jpg"
+                  alt="Set 5 · Shot 2 — Quiet Reflection"
+                  className="h-full w-full object-cover"
+                />
+              </div>
             </div>
 
             {/* Shot 3 */}
@@ -2025,7 +2145,13 @@ const App: React.FC = () => {
                 Over-the-shoulder shot as they hear someone speak and slowly
                 turn around.
               </p>
-              <PlaceholderImage label="Set 5 · Shot 3 — Turning Around" />
+              <div className="relative w-full aspect-[16/9] rounded-3xl overflow-hidden border border-beigeMuted/35 shadow-glow-amber/40">
+                <img
+                  src="/stills/set5-shot3-turning-around.jpg"
+                  alt="Set 5 · Shot 3 — Turning Around"
+                  className="h-full w-full object-cover"
+                />
+              </div>
             </div>
 
             {/* Shot 4 */}
@@ -2037,7 +2163,13 @@ const App: React.FC = () => {
                 Wide shot revealing their third friend standing behind them as
                 they begin laughing in surprise.
               </p>
-              <PlaceholderImage label="Set 5 · Shot 4 — Reunion Reveal" />
+              <div className="relative w-full aspect-[16/9] rounded-3xl overflow-hidden border border-beigeMuted/35 shadow-glow-amber/40">
+                <img
+                  src="/stills/set5-shot4-reunion-reveal.jpg"
+                  alt="Set 5 · Shot 4 — Reunion Reveal"
+                  className="h-full w-full object-cover"
+                />
+              </div>
             </div>
           </div>
         </div>
