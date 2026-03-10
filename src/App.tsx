@@ -62,15 +62,6 @@ const SlideSection: React.FC<SlideSectionProps> = ({
   );
 };
 
-const PlaceholderImage: React.FC<{ label?: string }> = ({ label }) => (
-  <div className="relative w-full aspect-[16/9] rounded-3xl border border-beigeMuted/35 bg-gradient-to-br from-[#151515] via-[#101015] to-[#070708] flex items-center justify-center text-[0.7rem] sm:text-xs text-beigeMuted uppercase tracking-[0.25em] overflow-hidden shadow-glow-amber/40">
-    <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_0,rgba(244,179,90,0.25),transparent_50%),radial-gradient(circle_at_100%_100%,rgba(0,0,0,0.9),transparent_55%)]" />
-    <span className="relative z-10">
-      {label || 'Image / Frame Placeholder'}
-    </span>
-  </div>
-);
-
 const App: React.FC = () => {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 
