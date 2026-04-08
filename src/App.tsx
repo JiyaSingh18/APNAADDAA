@@ -36,12 +36,12 @@ const SlideSection: React.FC<SlideSectionProps> = ({
           disableFade ? 'opacity-100 translate-y-0' : className
         } ${
           align === 'center' ? 'text-center' : ''
-        } bg-transparent border border-sky-500/25 rounded-3xl shadow-[0_0_40px_rgba(56,189,248,0.6)] px-5 sm:px-8 lg:px-10 py-6 sm:py-8`}
+        } bg-transparent border border-amber-200/45 rounded-3xl shadow-[0_0_42px_rgba(251,191,36,0.4)] px-5 sm:px-8 lg:px-10 py-6 sm:py-8`}
       >
         {/* neon edge glow on every slide card (rendered behind content) */}
-        <div className="pointer-events-none absolute -inset-px -z-10 rounded-[1.75rem] bg-[radial-gradient(circle_at_0%_0%,rgba(125,211,252,0.35),transparent_60%),radial-gradient(circle_at_100%_100%,rgba(129,140,248,0.35),transparent_65%)] opacity-90" />
+        <div className="pointer-events-none absolute -inset-px -z-10 rounded-[1.75rem] bg-[radial-gradient(circle_at_0%_0%,rgba(254,215,130,0.32),transparent_60%),radial-gradient(circle_at_100%_100%,rgba(249,115,22,0.24),transparent_65%)] opacity-90" />
         <div className="relative z-10 flex items-center gap-4 mb-6 text-[0.65rem] sm:text-xs uppercase tracking-[0.3em] text-nightTextSoft">
-          <span className="px-3 py-1 rounded-full border border-moonLight/40 bg-nightMid/70 backdrop-blur-sm">
+          <span className="px-3 py-1 rounded-full border border-amber-100/65 bg-amber-800/35 backdrop-blur-sm text-amber-50 shadow-[0_0_14px_rgba(251,191,36,0.25)]">
             Slide {slideNumber.toString().padStart(2, '0')}
           </span>
           <span className="h-px flex-1 bg-gradient-to-r from-moonLight/70 via-nightTextSoft/40 to-transparent" />
@@ -82,7 +82,7 @@ const App: React.FC = () => {
       const container = scrollContainerRef.current;
       if (!container) return;
 
-      const slideCount = 17;
+      const slideCount = 22;
       const h = container.clientHeight || window.innerHeight;
       const currentIndex = Math.round(container.scrollTop / h);
       const delta = e.key === 'ArrowDown' ? 1 : -1;
@@ -110,7 +110,7 @@ const App: React.FC = () => {
 
       {/* slide navigation dots */}
       <nav className="hidden md:flex fixed right-6 top-1/2 -translate-y-1/2 z-20 flex-col gap-2 text-[0.6rem] text-nightTextSoft/70">
-        {Array.from({ length: 17 }).map((_, idx) => {
+        {Array.from({ length: 22 }).map((_, idx) => {
           const slide = idx + 1;
           return (
             <a
@@ -137,11 +137,11 @@ const App: React.FC = () => {
         <div className="flex h-full items-center justify-center">
           <div className="relative w-full max-w-5xl mx-auto px-4 sm:px-6">
             {/* title card – neon frame, no solid black panel */}
-            <div className="relative z-10 flex flex-col items-center gap-8 text-center bg-transparent border border-sky-400/50 rounded-3xl px-6 sm:px-10 py-8 sm:py-10 shadow-[0_0_45px_rgba(56,189,248,0.8)]">
+            <div className="relative z-10 flex flex-col items-center gap-8 text-center bg-transparent border border-amber-300/60 rounded-3xl px-6 sm:px-10 py-8 sm:py-10 shadow-[0_0_45px_rgba(251,191,36,0.65)]">
               {/* title + meta */}
               <div className="space-y-9">
                 <div className="space-y-4">
-                  <div className="inline-flex items-center gap-3 px-7 py-3 rounded-full border border-moonLight/80 bg-gradient-to-r from-sky-500/45 via-violet-500/65 to-rose-500/55 text-[0.95rem] sm:text-[1.05rem] tracking-[0.32em] uppercase text-white">
+                  <div className="inline-flex items-center gap-3 px-7 py-3 rounded-full border border-moonLight/80 bg-gradient-to-r from-amber-500/60 via-orange-500/65 to-yellow-500/55 text-[0.95rem] sm:text-[1.05rem] tracking-[0.32em] uppercase text-white">
                     <span className="w-2 h-2 rounded-full bg-emerald-400" />
                     <span>Short Film · Visual Screenplay</span>
                   </div>
@@ -158,13 +158,17 @@ const App: React.FC = () => {
                 </div>
 
                 <div className="flex flex-wrap justify-center gap-4 text-[0.95rem] sm:text-base uppercase tracking-[0.32em]">
-                  <span className="px-7 py-2.5 rounded-full border border-moonLight/90 bg-gradient-to-r from-sky-500/60 via-indigo-500/80 to-rose-500/70 text-white">
-                    Presented by · <span className="font-semibold">Jiya Singh</span>
+                  <span className="px-7 py-2.5 rounded-full border border-moonLight/90 bg-gradient-to-r from-amber-500/70 via-orange-500/80 to-yellow-500/70 text-white">
+                    Presented by ·{' '}
+                    <span className="font-semibold">
+                      Jiya Singh, Suryanshi, Anaya, Kanishka, Zahra, Jiya Desai,
+                      Sarah
+                    </span>
                   </span>
-                  <span className="px-6 py-2.5 rounded-full border border-moonLight/80 bg-gradient-to-r from-sky-500/45 via-indigo-500/70 to-rose-500/60 text-white/95">
-                    Film Foundry · Midterm
+                  <span className="px-6 py-2.5 rounded-full border border-moonLight/80 bg-gradient-to-r from-amber-500/55 via-orange-500/70 to-yellow-500/60 text-white/95">
+                    Film Foundry · CIA 3
                   </span>
-                  <span className="px-6 py-2.5 rounded-full border border-moonLight/70 bg-gradient-to-r from-sky-500/35 via-indigo-500/60 to-rose-500/55 text-white/90">
+                  <span className="px-6 py-2.5 rounded-full border border-moonLight/70 bg-gradient-to-r from-amber-500/45 via-orange-500/60 to-yellow-500/55 text-white/90">
                     Story · Screenplay · Storyboard
                   </span>
                 </div>
@@ -181,10 +185,10 @@ const App: React.FC = () => {
         title="Story Overview"
       >
         <div className="grid lg:grid-cols-[1.5fr_minmax(0,1.1fr)] gap-10 items-stretch text-sm sm:text-base">
-          <div className="space-y-6 bg-slate-900/70 border border-sky-400/40 rounded-3xl px-5 sm:px-6 py-5 sm:py-6 backdrop-blur-sm shadow-[0_0_40px_rgba(56,189,248,0.9)]">
+          <div className="space-y-6 bg-amber-950/30 border border-amber-200/55 rounded-3xl px-5 sm:px-6 py-5 sm:py-6 backdrop-blur-sm shadow-[0_0_40px_rgba(251,191,36,0.4)]">
             <div className="space-y-2">
-              <h3 className="font-serifDisplay text-2xl sm:text-3xl text-sky-300 flex items-center gap-2">
-                <span className="text-emerald-300 text-base">✦</span>
+              <h3 className="font-serifDisplay text-2xl sm:text-3xl text-amber-200 flex items-center gap-2">
+                <span className="text-amber-200 text-base">✦</span>
                 <span>Story Overview</span>
               </h3>
               <div className="h-px w-24 bg-gradient-to-r from-amberSoft/70 via-moonLight/70 to-transparent" />
@@ -210,7 +214,7 @@ const App: React.FC = () => {
             </div>
 
             {/* Objective (5W1H) */}
-            <div className="space-y-3 rounded-2xl border border-sky-400/40 bg-slate-900/70 px-4 py-3 shadow-[0_0_24px_rgba(56,189,248,0.7)]">
+            <div className="space-y-3 rounded-2xl border border-amber-200/55 bg-amber-900/30 px-4 py-3 shadow-[0_0_24px_rgba(251,191,36,0.35)]">
               <p className="uppercase tracking-[0.22em] text-amberSoft/90 text-[0.75rem]">
                 ✦ Objective · 5W1H
               </p>
@@ -262,8 +266,8 @@ const App: React.FC = () => {
 
           {/* beats column with starry backdrop */}
           <div className="relative">
-            <div className="absolute -inset-6 rounded-3xl bg-[radial-gradient(circle_at_10%_0%,rgba(199,210,254,0.35),transparent_55%),radial-gradient(circle_at_100%_100%,rgba(15,23,42,0.95),transparent_60%)] opacity-80" />
-          <div className="relative h-full bg-slate-900/75 border border-sky-400/40 rounded-3xl px-5 sm:px-6 py-5 sm:py-6 flex flex-col justify-between shadow-[0_0_32px_rgba(56,189,248,0.8)]">
+          <div className="absolute -inset-6 rounded-3xl bg-[radial-gradient(circle_at_10%_0%,rgba(251,191,36,0.3),transparent_55%),radial-gradient(circle_at_100%_100%,rgba(249,115,22,0.24),transparent_60%)] opacity-85" />
+          <div className="relative h-full bg-amber-950/32 border border-amber-200/55 rounded-3xl px-5 sm:px-6 py-5 sm:py-6 flex flex-col justify-between shadow-[0_0_32px_rgba(251,191,36,0.4)]">
               <div className="space-y-4 text-xs sm:text-sm">
                 <p className="uppercase tracking-[0.22em] text-amberSoft/90 text-[0.7rem]">
                   ✦ Story Beats
@@ -347,8 +351,8 @@ const App: React.FC = () => {
 
           <div className="grid md:grid-cols-3 gap-6 text-xs sm:text-sm">
             {/* AISHA */}
-            <article className="relative space-y-4 bg-gradient-to-br from-nightMid/80 via-nightEnd/90 to-nightMid/80 border border-nightTextSoft/25 rounded-3xl p-5 sm:p-6 backdrop-blur-sm shadow-[0_0_35px_rgba(15,23,42,0.9)]">
-              <div className="pointer-events-none absolute -top-6 -right-4 w-16 h-16 rounded-full bg-[radial-gradient(circle,rgba(199,210,254,0.4),transparent_60%)] opacity-70" />
+            <article className="relative space-y-4 bg-gradient-to-br from-amber-950/35 via-orange-900/25 to-amber-950/35 border border-amber-200/50 rounded-3xl p-5 sm:p-6 backdrop-blur-sm shadow-[0_0_30px_rgba(251,191,36,0.3)]">
+              <div className="pointer-events-none absolute -top-6 -right-4 w-16 h-16 rounded-full bg-[radial-gradient(circle,rgba(251,191,36,0.3),transparent_60%)] opacity-70" />
               <div className="relative w-full aspect-[4/3] overflow-hidden rounded-3xl">
                 <img
                   src="/stills/aisha.jpg"
@@ -357,7 +361,7 @@ const App: React.FC = () => {
                 />
               </div>
               <div className="relative space-y-1">
-                <p className="font-display tracking-[0.28em] text-sm text-nightText drop-shadow-[0_0_25px_rgba(199,210,254,0.6)]">
+                <p className="font-display tracking-[0.28em] text-sm text-nightText drop-shadow-[0_0_18px_rgba(251,191,36,0.45)]">
                   AISHA
                 </p>
                 <p className="text-nightTextSoft/80">Age: 22</p>
@@ -379,7 +383,7 @@ const App: React.FC = () => {
             </article>
 
             {/* KABIR */}
-            <article className="relative space-y-4 bg-gradient-to-br from-nightMid/80 via-nightEnd/90 to-nightMid/80 border border-nightTextSoft/25 rounded-3xl p-5 sm:p-6 backdrop-blur-sm shadow-[0_0_35px_rgba(15,23,42,0.9)]">
+            <article className="relative space-y-4 bg-gradient-to-br from-amber-950/35 via-orange-900/25 to-amber-950/35 border border-amber-200/50 rounded-3xl p-5 sm:p-6 backdrop-blur-sm shadow-[0_0_30px_rgba(251,191,36,0.3)]">
               <div className="pointer-events-none absolute -top-5 left-0 w-14 h-14 rounded-full bg-[radial-gradient(circle,rgba(251,191,36,0.3),transparent_60%)] opacity-70" />
               <div className="relative w-full aspect-[4/3] overflow-hidden rounded-3xl">
                 <img
@@ -389,7 +393,7 @@ const App: React.FC = () => {
                 />
               </div>
               <div className="relative space-y-1">
-                <p className="font-display tracking-[0.28em] text-sm text-nightText drop-shadow-[0_0_25px_rgba(199,210,254,0.6)]">
+                <p className="font-display tracking-[0.28em] text-sm text-nightText drop-shadow-[0_0_18px_rgba(251,191,36,0.45)]">
                   KABIR
                 </p>
                 <p className="text-nightTextSoft/80">Age: 22</p>
@@ -411,8 +415,8 @@ const App: React.FC = () => {
             </article>
 
             {/* ROHAN */}
-            <article className="relative space-y-4 bg-gradient-to-br from-nightMid/80 via-nightEnd/90 to-nightMid/80 border border-nightTextSoft/25 rounded-3xl p-5 sm:p-6 backdrop-blur-sm shadow-[0_0_35px_rgba(15,23,42,0.9)]">
-              <div className="pointer-events-none absolute -bottom-6 right-0 w-16 h-16 rounded-full bg-[radial-gradient(circle,rgba(148,163,184,0.45),transparent_60%)] opacity-80" />
+            <article className="relative space-y-4 bg-gradient-to-br from-amber-950/35 via-orange-900/25 to-amber-950/35 border border-amber-200/50 rounded-3xl p-5 sm:p-6 backdrop-blur-sm shadow-[0_0_30px_rgba(251,191,36,0.3)]">
+              <div className="pointer-events-none absolute -bottom-6 right-0 w-16 h-16 rounded-full bg-[radial-gradient(circle,rgba(251,191,36,0.3),transparent_60%)] opacity-80" />
               <div className="relative w-full aspect-[4/3] overflow-hidden rounded-3xl">
                 <img
                   src="/stills/rohan.jpg"
@@ -421,7 +425,7 @@ const App: React.FC = () => {
                 />
               </div>
               <div className="relative space-y-1">
-                <p className="font-display tracking-[0.28em] text-sm text-nightText drop-shadow-[0_0_25px_rgba(199,210,254,0.6)]">
+                <p className="font-display tracking-[0.28em] text-sm text-nightText drop-shadow-[0_0_18px_rgba(251,191,36,0.45)]">
                   ROHAN
                 </p>
                 <p className="text-nightTextSoft/80">Age: 22</p>
@@ -496,7 +500,7 @@ const App: React.FC = () => {
                 Each character moves from where they start emotionally to where they end by sunrise.
               </p>
             </div>
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-moonLight/45 bg-gradient-to-r from-nightMid/80 via-nightEnd/70 to-nightMid/80 text-[0.65rem] tracking-[0.26em] uppercase text-moonLight/90">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-amber-200/55 bg-gradient-to-r from-amber-900/35 via-orange-900/30 to-amber-900/35 text-[0.65rem] tracking-[0.26em] uppercase text-amber-100">
               <span>Beginning</span>
               <span className="text-nightText/80">⟶</span>
               <span>Middle</span>
@@ -508,12 +512,12 @@ const App: React.FC = () => {
           {/* colourful flow-chart style rows */}
           <div className="space-y-5">
             {/* Aisha row */}
-            <div className="relative space-y-3 rounded-3xl border border-sky-400/50 bg-gradient-to-r from-slate-900/70 via-sky-900/60 to-indigo-900/70 px-4 sm:px-5 py-4 shadow-[0_0_40px_rgba(56,189,248,0.85)]">
+            <div className="relative space-y-3 rounded-3xl border border-amber-200/55 bg-amber-900/30 px-4 sm:px-5 py-4 shadow-[0_0_28px_rgba(251,191,36,0.35)]">
               <p className="font-display tracking-[0.28em] text-[0.75rem] text-moonLight uppercase">
                 Aisha · From Pressure to Emotional Openness
               </p>
               <div className="grid md:grid-cols-[1fr_auto_1fr_auto_1fr] gap-3 md:items-stretch">
-                <div className="space-y-1 rounded-2xl bg-slate-900/70 border border-sky-400/40 px-3 py-3">
+                <div className="space-y-1 rounded-2xl bg-amber-900/25 border border-amber-200/60 px-3 py-3">
                   <p className="uppercase tracking-[0.22em] text-amberSoft/90 text-[0.7rem]">
                     Beginning
                   </p>
@@ -524,8 +528,8 @@ const App: React.FC = () => {
                 <div className="hidden md:flex items-center justify-center text-moonLight text-lg">
                   ⟶
                 </div>
-                <div className="space-y-1 rounded-2xl bg-slate-900/70 border border-sky-400/60 px-3 py-3">
-                  <p className="uppercase tracking-[0.22em] text-sky-200 text-[0.7rem]">
+                <div className="space-y-1 rounded-2xl bg-amber-900/25 border border-amber-200/60 px-3 py-3">
+                  <p className="uppercase tracking-[0.22em] text-amber-200 text-[0.7rem]">
                     Middle
                   </p>
                   <p className="text-nightTextSoft">
@@ -535,8 +539,8 @@ const App: React.FC = () => {
                 <div className="hidden md:flex items-center justify-center text-moonLight text-lg">
                   ⟶
                 </div>
-                <div className="space-y-1 rounded-2xl bg-slate-900/70 border border-emerald-400/70 px-3 py-3">
-                  <p className="uppercase tracking-[0.22em] text-emerald-200 text-[0.7rem]">
+                <div className="space-y-1 rounded-2xl bg-amber-900/25 border border-amber-200/60 px-3 py-3">
+                  <p className="uppercase tracking-[0.22em] text-amber-200 text-[0.7rem]">
                     End
                   </p>
                   <p className="text-nightTextSoft">
@@ -547,12 +551,12 @@ const App: React.FC = () => {
             </div>
 
             {/* Kabir row */}
-            <div className="relative space-y-3 rounded-3xl border border-amberSoft/50 bg-gradient-to-r from-slate-900/70 via-amber-900/55 to-indigo-900/70 px-4 sm:px-5 py-4 shadow-[0_0_40px_rgba(251,191,36,0.8)]">
+            <div className="relative space-y-3 rounded-3xl border border-amber-200/55 bg-amber-900/30 px-4 sm:px-5 py-4 shadow-[0_0_28px_rgba(251,191,36,0.35)]">
               <p className="font-display tracking-[0.28em] text-[0.75rem] text-nightText uppercase">
                 Kabir · From Humor to Honesty
               </p>
               <div className="grid md:grid-cols-[1fr_auto_1fr_auto_1fr] gap-3 md:items-stretch">
-                <div className="space-y-1 rounded-2xl bg-slate-900/75 border border-amberSoft/70 px-3 py-3">
+                <div className="space-y-1 rounded-2xl bg-amber-900/25 border border-amber-200/60 px-3 py-3">
                   <p className="uppercase tracking-[0.22em] text-amberSoft text-[0.7rem]">
                     Beginning
                   </p>
@@ -563,7 +567,7 @@ const App: React.FC = () => {
                 <div className="hidden md:flex items-center justify-center text-nightText text-lg">
                   ⟶
                 </div>
-                <div className="space-y-1 rounded-2xl bg-slate-900/75 border border-amberSoft/70 px-3 py-3">
+                <div className="space-y-1 rounded-2xl bg-amber-900/25 border border-amber-200/60 px-3 py-3">
                   <p className="uppercase tracking-[0.22em] text-amberSoft text-[0.7rem]">
                     Middle
                   </p>
@@ -574,8 +578,8 @@ const App: React.FC = () => {
                 <div className="hidden md:flex items-center justify-center text-nightText text-lg">
                   ⟶
                 </div>
-                <div className="space-y-1 rounded-2xl bg-slate-900/75 border border-emerald-300/70 px-3 py-3">
-                  <p className="uppercase tracking-[0.22em] text-emerald-200 text-[0.7rem]">
+                <div className="space-y-1 rounded-2xl bg-amber-900/25 border border-amber-200/60 px-3 py-3">
+                  <p className="uppercase tracking-[0.22em] text-amber-200 text-[0.7rem]">
                     End
                   </p>
                   <p className="text-nightTextSoft">
@@ -586,13 +590,13 @@ const App: React.FC = () => {
             </div>
 
             {/* Rohan row */}
-            <div className="relative space-y-3 rounded-3xl border border-purple-300/60 bg-gradient-to-r from-slate-900/70 via-purple-900/70 to-indigo-900/75 px-4 sm:px-5 py-4 shadow-[0_0_40px_rgba(192,132,252,0.85)]">
+            <div className="relative space-y-3 rounded-3xl border border-amber-200/55 bg-amber-900/30 px-4 sm:px-5 py-4 shadow-[0_0_28px_rgba(251,191,36,0.35)]">
               <p className="font-display tracking-[0.28em] text-[0.75rem] text-nightTextSoft uppercase">
                 Rohan · From Absence to Reunion
               </p>
               <div className="grid md:grid-cols-[1fr_auto_1fr_auto_1fr] gap-3 md:items-stretch">
-                <div className="space-y-1 rounded-2xl bg-slate-900/75 border border-slate-400/70 px-3 py-3">
-                  <p className="uppercase tracking-[0.22em] text-slate-200 text-[0.7rem]">
+                <div className="space-y-1 rounded-2xl bg-amber-900/25 border border-amber-200/60 px-3 py-3">
+                  <p className="uppercase tracking-[0.22em] text-amber-200 text-[0.7rem]">
                     Beginning
                   </p>
                   <p className="text-nightTextSoft">
@@ -602,8 +606,8 @@ const App: React.FC = () => {
                 <div className="hidden md:flex items-center justify-center text-moonLight text-lg">
                   ⟶
                 </div>
-                <div className="space-y-1 rounded-2xl bg-slate-900/75 border border-purple-300/70 px-3 py-3">
-                  <p className="uppercase tracking-[0.22em] text-purple-200 text-[0.7rem]">
+                <div className="space-y-1 rounded-2xl bg-amber-900/25 border border-amber-200/60 px-3 py-3">
+                  <p className="uppercase tracking-[0.22em] text-amber-200 text-[0.7rem]">
                     Middle
                   </p>
                   <p className="text-nightTextSoft">
@@ -613,8 +617,8 @@ const App: React.FC = () => {
                 <div className="hidden md:flex items-center justify-center text-moonLight text-lg">
                   ⟶
                 </div>
-                <div className="space-y-1 rounded-2xl bg-slate-900/75 border border-emerald-300/80 px-3 py-3">
-                  <p className="uppercase tracking-[0.22em] text-emerald-200 text-[0.7rem]">
+                <div className="space-y-1 rounded-2xl bg-amber-900/25 border border-amber-200/60 px-3 py-3">
+                  <p className="uppercase tracking-[0.22em] text-amber-200 text-[0.7rem]">
                     End
                   </p>
                   <p className="text-nightTextSoft">
@@ -738,8 +742,8 @@ const App: React.FC = () => {
             {/* nodes as flow cards */}
             <div className="grid lg:grid-cols-5 gap-4 max-w-5xl mx-auto">
               {/* Scene 1 */}
-              <div className="relative rounded-2xl bg-slate-900/70 border border-sky-400/40 px-4 py-4 flex flex-col gap-2 shadow-[0_0_28px_rgba(56,189,248,0.8)]">
-                <p className="text-[0.65rem] uppercase tracking-[0.32em] text-moonLight/90">
+              <div className="relative rounded-2xl bg-amber-950/30 border border-amber-200/55 px-4 py-4 flex flex-col gap-2 shadow-[0_0_24px_rgba(251,191,36,0.4)]">
+                <p className="text-[0.65rem] uppercase tracking-[0.32em] text-amber-100/90">
                   Scene 1 · Spark
                 </p>
                 <p className="font-semibold text-nightText text-sm sm:text-base">
@@ -759,8 +763,8 @@ const App: React.FC = () => {
               </div>
 
               {/* Scene 2 */}
-              <div className="relative rounded-2xl bg-slate-900/70 border border-sky-400/40 px-4 py-4 flex flex-col gap-2 shadow-[0_0_28px_rgba(56,189,248,0.8)]">
-                <p className="text-[0.65rem] uppercase tracking-[0.32em] text-moonLight/90">
+              <div className="relative rounded-2xl bg-amber-950/30 border border-amber-200/55 px-4 py-4 flex flex-col gap-2 shadow-[0_0_24px_rgba(251,191,36,0.4)]">
+                <p className="text-[0.65rem] uppercase tracking-[0.32em] text-amber-100/90">
                   Scene 2 · Deepening
                 </p>
                 <p className="font-semibold text-nightText text-sm sm:text-base">
@@ -780,8 +784,8 @@ const App: React.FC = () => {
               </div>
 
               {/* Scene 3 */}
-              <div className="relative rounded-2xl bg-slate-900/70 border border-sky-400/40 px-4 py-4 flex flex-col gap-2 shadow-[0_0_28px_rgba(56,189,248,0.8)]">
-                <p className="text-[0.65rem] uppercase tracking-[0.32em] text-moonLight/90">
+              <div className="relative rounded-2xl bg-amber-950/30 border border-amber-200/55 px-4 py-4 flex flex-col gap-2 shadow-[0_0_24px_rgba(251,191,36,0.4)]">
+                <p className="text-[0.65rem] uppercase tracking-[0.32em] text-amber-100/90">
                   Scene 3 · Return
                 </p>
                 <p className="font-semibold text-nightText text-sm sm:text-base">
@@ -801,8 +805,8 @@ const App: React.FC = () => {
               </div>
 
               {/* Scene 4 */}
-              <div className="relative rounded-2xl bg-slate-900/70 border border-sky-400/40 px-4 py-4 flex flex-col gap-2 shadow-[0_0_28px_rgba(56,189,248,0.8)]">
-                <p className="text-[0.65rem] uppercase tracking-[0.32em] text-moonLight/90">
+              <div className="relative rounded-2xl bg-amber-950/30 border border-amber-200/55 px-4 py-4 flex flex-col gap-2 shadow-[0_0_24px_rgba(251,191,36,0.4)]">
+                <p className="text-[0.65rem] uppercase tracking-[0.32em] text-amber-100/90">
                   Scene 4 · Chaos
                 </p>
                 <p className="font-semibold text-nightText text-sm sm:text-base">
@@ -822,8 +826,8 @@ const App: React.FC = () => {
               </div>
 
               {/* Scene 5 */}
-              <div className="relative rounded-2xl bg-slate-900/70 border border-sky-400/40 px-4 py-4 flex flex-col gap-2 shadow-[0_0_28px_rgba(56,189,248,0.8)]">
-                <p className="text-[0.65rem] uppercase tracking-[0.32em] text-moonLight/90">
+              <div className="relative rounded-2xl bg-amber-950/30 border border-amber-200/55 px-4 py-4 flex flex-col gap-2 shadow-[0_0_24px_rgba(251,191,36,0.4)]">
+                <p className="text-[0.65rem] uppercase tracking-[0.32em] text-amber-100/90">
                   Scene 5 · Resolution
                 </p>
                 <p className="font-semibold text-nightText text-sm sm:text-base">
@@ -1154,10 +1158,146 @@ const App: React.FC = () => {
         </div>
       </SlideSection>
 
-      {/* SLIDE 9 — SET 2 SHOT BREAKDOWN */}
+      {/* SLIDE 9 — SET 1 SCENE DIALOGUES */}
       <SlideSection
         id="slide-9"
         slideNumber={9}
+        title="Set 1 · Scene Dialogues"
+      >
+        <div className="space-y-6 text-xs sm:text-sm text-nightTextSoft">
+          <h3 className="font-serifDisplay text-2xl sm:text-3xl text-amberSoft">
+            Set 1 — Scene Dialogues
+          </h3>
+          <div className="space-y-3 bg-white/5 border border-nightTextSoft/20 rounded-3xl p-4 sm:p-6">
+            <p className="uppercase tracking-[0.22em] text-amberSoft/90 text-[0.7rem]">
+              Dialogue Script
+            </p>
+            <pre className="whitespace-pre-wrap leading-relaxed text-[0.72rem] sm:text-xs text-nightText">
+{`SET-1
+THE MEETING
+EXT. CITY STREET OUTSIDE A CAFE - NIGHT
+KABIR spots AISHA across the street and slows down, unsure. He takes a step forward.
+
+KABIR (softly, unsure)
+Aisha...?
+(beat)
+Wait... seriously, tu hi hai na?
+
+AISHA turns, slightly shocked. Her expression softens into a smile.
+
+AISHA (shocked, then smiles)
+Kabir?
+Wow... main believe hi nahi kar pa rahi... itne saalon baad?
+
+KABIR (slight awkward laugh)
+Haan... same. Matlab... this is so random.
+
+AISHA (smiling, observing him)
+Tu bilkul waise hi lag raha hai... bas a bit... older.
+
+KABIR (chuckles, looking at her properly)
+Wow, thanks. Tu bhi waise hi hai... bas... thodi zyada put together lag rahi hai.
+
+AISHA (laughs lightly)
+Trust me, bilkul nahi hoon.
+
+An awkward pause settles in.
+
+KABIR
+Toh... abhi Mumbai mein hi hai?
+
+AISHA
+Haan... kaafi time se. Tu?
+
+KABIR
+Yeah, yahin. Bas... pata nahi kaise kabhi takraaye nahi.
+
+AISHA (shrugs slightly)
+Shayad milna aaj hi likha tha.
+
+KABIR (pointing towards cafe)
+Uh... agar tu free hai toh... coffee?
+
+AISHA (1-second hesitation, then nods)
+Yeah... okay.
+
+INT. CAFE - NIGHT
+They sit across from each other, still processing the moment.
+
+KABIR
+So... kitne saal ho gaye?
+
+AISHA
+Hmm... five? Nahi... wait... almost six.
+
+KABIR (sighs softly)
+Damn... itna time ho gaya.
+
+AISHA
+Haan... kaafi kuch change ho gaya.
+
+KABIR
+Tu bhi change ho gayi hai?
+
+AISHA (thinks for a second)
+Shayad... thoda. Ya phir... life ne thoda change kar diya.
+
+KABIR (relates, nodding)
+Yeah... life does that.
+
+AISHA (teasing)
+Tu bina bataye chale gaya tha.
+
+KABIR (defensive but calm)
+Aisa nahi tha... Bas... situation thodi messy ho gayi thi.
+
+AISHA (slightly serious now)
+Mere liye bhi thi.
+
+KABIR (softly)
+I know... Aur shayad... mujhe rukna chahiye tha.
+
+AISHA (breathes out)
+Haan... shayad.
+
+KABIR
+Anyway... abhi kya kar rahi hai life mein?
+
+AISHA (smiles a little)
+Kaam... survive... repeat. You know... normal adulting.
+
+KABIR (laughs)
+Same. Bilkul same.
+
+AISHA (slowly)
+It's weird... na?
+
+KABIR
+Kya?
+
+AISHA
+Itne time baad milna... aur phir bhi aisa lag raha hai jaise...
+kuch cheezein bilkul change nahi hui.
+
+KABIR
+Haan... kuch cheezein shayad kabhi change nahi hoti.
+
+AISHA (smiles slightly)
+Maybe that's not a bad thing.
+
+KABIR
+Maybe... not.
+
+FADE OUT.`}
+            </pre>
+          </div>
+        </div>
+      </SlideSection>
+
+      {/* SLIDE 10 — SET 2 SHOT BREAKDOWN */}
+      <SlideSection
+        id="slide-10"
+        slideNumber={10}
         title="Set 2 · Café Conversation · Shot Breakdown"
       >
         <div className="space-y-6 text-xs sm:text-sm text-nightTextSoft">
@@ -1265,10 +1405,10 @@ const App: React.FC = () => {
         </div>
       </SlideSection>
 
-      {/* SLIDE 10 — SET 2 SCENE DETAILS */}
+      {/* SLIDE 11 — SET 2 SCENE DETAILS */}
       <SlideSection
-        id="slide-10"
-        slideNumber={10}
+        id="slide-11"
+        slideNumber={11}
         title="Set 2 · Scene Details"
       >
         <div className="grid lg:grid-cols-2 gap-8 text-xs sm:text-sm text-nightTextSoft">
@@ -1439,10 +1579,94 @@ const App: React.FC = () => {
         </div>
       </SlideSection>
 
-      {/* SLIDE 11 — SET 3 SHOT BREAKDOWN */}
+      {/* SLIDE 12 — SET 2 SCENE DIALOGUES */}
       <SlideSection
-        id="slide-11"
-        slideNumber={11}
+        id="slide-12"
+        slideNumber={12}
+        title="Set 2 · Scene Dialogues"
+      >
+        <div className="space-y-6 text-xs sm:text-sm text-nightTextSoft">
+          <h3 className="font-serifDisplay text-2xl sm:text-3xl text-amberSoft">
+            Set 2 — Scene Dialogues
+          </h3>
+          <div className="space-y-3 bg-white/5 border border-nightTextSoft/20 rounded-3xl p-4 sm:p-6">
+            <p className="uppercase tracking-[0.22em] text-amberSoft/90 text-[0.7rem]">
+              Dialogue Script
+            </p>
+            <pre className="whitespace-pre-wrap leading-relaxed text-[0.72rem] sm:text-xs text-nightText">
+{`SET-2
+THE MEETING CONTINUES
+INT. CAFE - NIGHT
+
+A quiet cafe with dull lighting. The space feels calm, almost frozen in time.
+KABIR and AISHA enter, sit across each other, and an awkward silence lingers.
+
+KABIR (casually trying to start)
+So... you wanna take something to drink or eat?
+
+AISHA (sighs, tired)
+Nah... I just want to sit down and relax.
+
+KABIR (observing, slightly teasing)
+Damn, you look so dead... what is up with the mood? You were so lively back then.
+
+AISHA (sighs)
+I am fed up with my job yaar... mujhe nahi banna software engineer. It is just hell.
+
+KABIR (shocked, laughs)
+Wait what, loll! I toh love mera job! I am the founder of a company after all.
+
+AISHA
+Luck bhai!
+
+KABIR
+Well, it was my dream to open a gaming company and stuff... Not just me... us trios dream job, remember!
+
+AISHA
+Yaa... how can I even forget.
+
+KABIR
+I wonder ke tune kyun nahi choose kiya?
+
+AISHA
+Well... I had reasons. I needed to think about everything... the income, how will we manage it and many other things.
+Plus... you already know that I am not the person who takes risks.
+
+KABIR
+Well, maine liya woh risk... and see, I am the founder of it.
+How will you achieve something if you don't take risk?
+
+AISHA (slightly loud)
+I KNOW, I KNOW!
+
+AISHA (sighs deeply)
+Huhhh... I really wish we could travel back in time... where we were still young and carefree.
+
+KABIR (playful)
+Well... main toh abhi bhi hoon.
+
+AISHA
+Seriously... are you done now?
+
+KABIR (excited)
+Ohh yaa, this reminds me... Do you remember apna adda?
+You wanna go for a change, lol? It will bring so many memories of us three.
+
+AISHA (excited)
+You know what... not a bad idea.
+
+They exchange a look - something old beginning to return.
+
+CUT TO BLACK.`}
+            </pre>
+          </div>
+        </div>
+      </SlideSection>
+
+      {/* SLIDE 13 — SET 3 SHOT BREAKDOWN */}
+      <SlideSection
+        id="slide-13"
+        slideNumber={13}
         title="Set 3 · The Usual Place · Shot Breakdown"
       >
         <div className="space-y-6 text-xs sm:text-sm text-nightTextSoft">
@@ -1556,10 +1780,10 @@ const App: React.FC = () => {
         </div>
       </SlideSection>
 
-      {/* SLIDE 12 — SET 3 SCENE DETAILS */}
+      {/* SLIDE 14 — SET 3 SCENE DETAILS */}
       <SlideSection
-        id="slide-12"
-        slideNumber={12}
+        id="slide-14"
+        slideNumber={14}
         title="Set 3 · Scene Details"
       >
         <div className="grid lg:grid-cols-2 gap-8 text-xs sm:text-sm text-nightTextSoft">
@@ -1749,10 +1973,88 @@ const App: React.FC = () => {
         </div>
       </SlideSection>
 
-      {/* SLIDE 13 — SET 4 SHOT BREAKDOWN */}
+      {/* SLIDE 15 — SET 3 SCENE DIALOGUES */}
       <SlideSection
-        id="slide-13"
-        slideNumber={13}
+        id="slide-15"
+        slideNumber={15}
+        title="Set 3 · Scene Dialogues"
+      >
+        <div className="space-y-6 text-xs sm:text-sm text-nightTextSoft">
+          <h3 className="font-serifDisplay text-2xl sm:text-3xl text-amberSoft">
+            Set 3 — Scene Dialogues
+          </h3>
+          <div className="space-y-3 bg-white/5 border border-nightTextSoft/20 rounded-3xl p-4 sm:p-6">
+            <p className="uppercase tracking-[0.22em] text-amberSoft/90 text-[0.7rem]">
+              Dialogue Script
+            </p>
+            <pre className="whitespace-pre-wrap leading-relaxed text-[0.72rem] sm:text-xs text-nightText">
+{`SET-3
+THE ENTRANCE
+INT. ABANDONED BUILDING - LATE EVENING
+
+KABIR
+Arre yaar, this gate sounds like my knees every time I try to get up from the sofa. Bilkul khatara condition.
+
+AISHA
+Shut up, uncle. I can't believe we're actually doing this.
+If the cops catch us, I'm telling them you kidnapped me.
+
+KABIR
+Please, tujhe kaun uthayega? They'd pay me to take you back in ten minutes.
+
+AISHA
+I can't believe this place is still standing. We used to spend hours here... planning our entire future.
+Pure world domination ka plan tha hamara.
+
+KABIR (kicking a crushed juice box)
+And look at us now. Duniya dominate karni thi, aur ab ek dhang ki Excel sheet nahi banti.
+
+INT. MAIN HALL - CONTINUOUS
+
+AISHA (tracing a stick figure drawing)
+Look at this. Uska masterpiece, bechaara, artist banna chahta tha, accountant ban gaya.
+
+KABIR
+I wish he was here too. Standing right here, probably complaining that his expensive sneakers are getting dusty.
+
+AISHA
+To this day, I don't even know what the fight was about. Bas, ego ka chakkar tha ya kya?
+
+KABIR
+I don't think anyone knows. It's like we just... expired. Dosti ki warranty khatam ho gayi.
+It feels weird being the 'Two Musketeers' instead of three.
+
+THE CHASE
+INT. MAIN HALL / STAIRWELL - CONTINUOUS
+
+AISHA
+Hey. Remember the 'King of the Hill' rule?
+
+KABIR
+Oh no. Aisha. Haddiyan toot jayengi.
+
+AISHA (already moving)
+Last one to the roof is a loser for life!
+
+KABIR
+Wait! Cheating hai yeh! I have a laptop bag on me!
+
+AISHA (laughing)
+Move your old bones, Kabir! Jaldi kar, varna bhoot pakad lega!
+
+KABIR (sprinting)
+If I die here, tell my mom I died doing something heroic, not racing a crazy girl in a construction site!
+
+FADE OUT.`}
+            </pre>
+          </div>
+        </div>
+      </SlideSection>
+
+      {/* SLIDE 16 — SET 4 SHOT BREAKDOWN */}
+      <SlideSection
+        id="slide-16"
+        slideNumber={16}
         title="Set 4 · Chaos · Shot Breakdown"
       >
         <div className="space-y-6 text-xs sm:text-sm text-nightTextSoft">
@@ -1862,10 +2164,10 @@ const App: React.FC = () => {
         </div>
       </SlideSection>
 
-      {/* SLIDE 14 — SET 4 SCENE DETAILS */}
+      {/* SLIDE 17 — SET 4 SCENE DETAILS */}
       <SlideSection
-        id="slide-14"
-        slideNumber={14}
+        id="slide-17"
+        slideNumber={17}
         title="Set 4 · Scene Details"
       >
         <div className="grid lg:grid-cols-2 gap-8 text-xs sm:text-sm text-nightTextSoft">
@@ -2051,10 +2353,91 @@ const App: React.FC = () => {
         </div>
       </SlideSection>
 
-      {/* SLIDE 15 — SET 5 SHOT BREAKDOWN */}
+      {/* SLIDE 18 — SET 4 SCENE DIALOGUES */}
       <SlideSection
-        id="slide-15"
-        slideNumber={15}
+        id="slide-18"
+        slideNumber={18}
+        title="Set 4 · Scene Dialogues"
+      >
+        <div className="space-y-6 text-xs sm:text-sm text-nightTextSoft">
+          <h3 className="font-serifDisplay text-2xl sm:text-3xl text-amberSoft">
+            Set 4 — Scene Dialogues
+          </h3>
+          <div className="space-y-3 bg-white/5 border border-nightTextSoft/20 rounded-3xl p-4 sm:p-6">
+            <p className="uppercase tracking-[0.22em] text-amberSoft/90 text-[0.7rem]">
+              Dialogue Script
+            </p>
+            <pre className="whitespace-pre-wrap leading-relaxed text-[0.72rem] sm:text-xs text-nightText">
+{`SET-4
+CHAOS
+INT. ABANDONED BUILDING - LATE EVENING
+
+AISHA (panting)
+Wait... wait... rukjaa!! I can't breathe...
+
+KABIR (intrigued, pointing)
+Woh kya hai?? I see a blinking light... ooo and a red button next to it... FUN!
+
+AISHA (serious tone)
+Bro, mat na yaar. That's not fun or anything to be messed with, so don't even think about it!!
+
+KABIR (hands in his pocket)
+Nah... chill yaar, obviously I won't be pressing the BIG RED BUTTON that isn't supposed to be pressed.
+
+AISHA (warily)
+I hope you're being serious right now. We can't afford being caught.
+
+AISHA (serious tone)
+KABIR, don't just don't...
+
+KABIR (laughs)
+Haha, I'm just kidding bro. I really think you need to chill a bit.
+Bade hogaye hai hum, all these things are too silly at this age.
+
+AISHA (sighs)
+Thank God, thoda toh realisation hai there mai.
+
+KABIR (smirking)
+SIKE!
+
+Alarms start blaring.
+
+AISHA (shouts)
+What have you done??
+
+KABIR (smiling)
+This is the part where we start running yaar!!
+
+AISHA (panting)
+Teri masti abhi tak gayi nahi na? I don't want to get arrested man...
+
+KABIR (laughing)
+Kabhi nahi jayegi.
+
+KABIR
+Jaldi bhag, waha chup sakte hai.
+
+AISHA (panting)
+Kyu keeda karta hai tu? Ek din ye aadat tujhe bhari padega... shaayad aaj hi hai woh din.
+
+KABIR (giggling)
+Relaxx, tu tension bohot leri hai. You were so carefree back then, remember all our shenanigans from that time?
+
+AISHA
+Ha yaar, those were the days... I really miss us. Woh hota toh we would've been complete aaj. Hum aur apna adda.
+
+Both smile as the alarm suddenly stops.
+
+FADE OUT.`}
+            </pre>
+          </div>
+        </div>
+      </SlideSection>
+
+      {/* SLIDE 19 — SET 5 SHOT BREAKDOWN */}
+      <SlideSection
+        id="slide-19"
+        slideNumber={19}
         title="Set 5 · The Reunion · Shot Breakdown"
       >
         <div className="space-y-6 text-xs sm:text-sm text-nightTextSoft">
@@ -2166,10 +2549,10 @@ const App: React.FC = () => {
         </div>
       </SlideSection>
 
-      {/* SLIDE 16 — SET 5 SCENE DETAILS */}
+      {/* SLIDE 20 — SET 5 SCENE DETAILS */}
       <SlideSection
-        id="slide-16"
-        slideNumber={16}
+        id="slide-20"
+        slideNumber={20}
         title="Set 5 · Scene Details"
       >
         <div className="grid lg:grid-cols-2 gap-8 text-xs sm:text-sm text-nightTextSoft">
@@ -2366,10 +2749,116 @@ const App: React.FC = () => {
         </div>
       </SlideSection>
 
-      {/* FINAL SLIDE — QUOTE / CLOSING */}
+      {/* SLIDE 21 — SET 5 SCENE DIALOGUES */}
       <SlideSection
-        id="slide-17"
-        slideNumber={17}
+        id="slide-21"
+        slideNumber={21}
+        title="Set 5 · Scene Dialogues"
+      >
+        <div className="space-y-6 text-xs sm:text-sm text-nightTextSoft">
+          <h3 className="font-serifDisplay text-2xl sm:text-3xl text-amberSoft">
+            Set 5 — Scene Dialogues
+          </h3>
+          <div className="space-y-3 bg-white/5 border border-nightTextSoft/20 rounded-3xl p-4 sm:p-6">
+            <p className="uppercase tracking-[0.22em] text-amberSoft/90 text-[0.7rem]">
+              Dialogue Script
+            </p>
+            <pre className="whitespace-pre-wrap leading-relaxed text-[0.72rem] sm:text-xs text-nightText">
+{`SET-5
+THE REUNION
+EXT. ABANDONED BUILDING - EARLY MORNING (SUNRISE)
+
+AISHA (soft laugh, tired)
+Yaar... we actually did this... hum sach mein andar ghus gaye.
+
+KABIR (smirking)
+Tu hi bol rahi thi - "I need some adventure in life." Ab mil gaya na adventure?
+
+AISHA
+Haan... but alarm wala part was definitely not part of the plan.
+
+KABIR (calmly)
+Kaafi time ho gaya... aise baith ke chill karte hue, no stress, no pressure.
+
+AISHA (softly)
+Haan... pehle toh yeh normal tha... roz ka scene.
+Everything was so simple... bas milna, bakchodi karna, time pass karna...
+
+KABIR
+Aur Rohan ka nonstop bakwaas sunna.
+
+ROHAN (O.S., teasing)
+Goa shift toh nahi hua... but tum dono bina bataye yahan shift ho gaye kya?
+
+AISHA (whispers)
+Kabir... tune suna?
+
+KABIR (quietly)
+Haan...
+
+AISHA (shocked)
+Rohan...?
+
+ROHAN (grinning)
+Haan... same old me. Original version.
+
+KABIR
+Bhai! Tu yahan kya kar raha hai?!
+
+ROHAN
+Main toh yahin tha... tum log hi life mein busy ho gaye.
+
+AISHA (smiling, slightly teary)
+Shut up... tu hi gayab ho gaya tha.
+
+ROHAN
+Arre I texted, okay? Tum log reply nahi dete the.
+
+KABIR
+Haan haan... nice excuse.
+
+ROHAN
+Waise... alarm kisne trigger kiya?
+
+AISHA (pointing instantly)
+Isne. Obviously.
+
+KABIR
+Aye! Bilkul jhooth hai.
+
+ROHAN (laughing)
+Good to see... kuch cheezein bilkul same hi hain.
+
+AISHA (softly)
+Shayad... some things are not meant to change.
+
+KABIR
+Jaise yeh...
+
+ROHAN
+...aur yeh place.
+
+They walk away together.
+
+AISHA (softly)
+Lagta hai... this place is not ours anymore.
+
+KABIR
+Haan... but yahin se toh everything started.
+
+ROHAN
+Aur ab... it's someone else's turn.
+
+The end.`}
+            </pre>
+          </div>
+        </div>
+      </SlideSection>
+
+      {/* SLIDE 22 — FINAL QUOTE / CLOSING */}
+      <SlideSection
+        id="slide-22"
+        slideNumber={22}
         title="Final Quote · Closing"
         align="center"
         scrollable={false}
